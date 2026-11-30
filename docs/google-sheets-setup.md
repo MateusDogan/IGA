@@ -15,7 +15,7 @@ O site envia o formulário para um Apps Script do Google. O script confere os da
 6. **Implantar → Nova implantação → Tipo: App da Web**
    - Executar como: **Eu**
    - Quem tem acesso: **Qualquer pessoa**
-7. Autorize. O Google pede estas permissões: esta planilha, enviar e-mail em seu nome, guardar dados temporários (limite de envios e alerta), acessar serviços externos (a consulta que confere se o domínio do e-mail existe) e rodar em segundo plano (o resumo semanal).
+7. Autorize. O Google pede estas permissões: esta planilha, enviar e-mail em seu nome, guardar dados temporários (limite de envios e alerta), e rodar em segundo plano (o resumo semanal).
 8. Copie a URL terminada em `/exec` e cole em `GOOGLE_SCRIPT_URL`, no topo de `Public/scripts/forms_validation.js`.
 
 ## Atualizar o script
@@ -26,7 +26,7 @@ O site envia o formulário para um Apps Script do Google. O script confere os da
 
 A URL continua a mesma. Sem uma nova versão, o site continua falando com o código antigo.
 
-### Atualização de 25/11/2026 (status, resumo, confirmação e conferência do domínio do e-mail)
+### Atualização de 25/11/2026 (status, resumo e confirmação)
 
 1. Cole o código novo e salve.
 2. Rode **configurar** uma vez e aceite as novas permissões. Ela acrescenta os títulos `status` e `confirmado` no fim da linha 1, marca as linhas antigas como "Novo" e cria o resumo de segunda.
@@ -69,7 +69,7 @@ Ninguém é bloqueado por não confirmar: a mensagem já está na planilha. A co
    - o e-mail de confirmação chega para o endereço digitado; o botão abre a página "E-mail confirmado" e a coluna `confirmado` muda para "confirmado em…";
    - "Editar mensagem" e um novo envio geram outra linha, com `[Correção de IGA-0001]` no começo da mensagem e "Correção de…" no assunto do aviso.
 3. Para testar o resumo sem esperar a segunda-feira, escolha **resumoSemanal** no editor e clique em **Executar**.
-4. Se der erro, veja **Execuções** no menu do Apps Script.
+4. Se der erro, veja **Execuções** no menu do Apps Script. Os envios do site aparecem lá sem registro, porque vêm de visitantes anônimos; só o que roda pelo editor mostra o "Registro de execução".
 
 ## O que o script recusa
 
@@ -78,12 +78,10 @@ As regras são as mesmas no site e no script:
 | Campo | Regra |
 | --- | --- |
 | Nome | Precisa de pelo menos 2 letras, sem links |
-| E-mail | Formato `nome@dominio.ext`, e o domínio precisa existir e receber e-mail. Domínio próprio de empresa passa normalmente |
+| E-mail | Formato `nome@dominio.ext`. O script não confere se o domínio existe |
 | Celular (opcional) | DDD que existe. Celular com 9 dígitos começando com 9; fixo com 8 começando de 2 a 5. Sem todos os dígitos iguais e sem sequências (`12345678`) |
 | Mensagem | De 20 a 3000 caracteres, no máximo 3 links |
 | Frente do projeto | Pelo menos uma: Arquitetura, Interiores ou Design gráfico |
-
-A conferência do domínio usa o DNS público do Google (`dns.google`) e fica guardada por 6 horas. Não há lista de domínios: todo domínio passa pela mesma consulta. Se a consulta falhar, o e-mail é aceito.
 
 Também ficam de fora:
 

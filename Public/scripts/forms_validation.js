@@ -34,8 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const DDDS = new Set([11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 27, 28, 31, 32, 33, 34, 35, 37, 38,
         41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 53, 54, 55, 61, 62, 63, 64, 65, 66, 67, 68, 69,
         71, 73, 74, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99]);
-    // O site confere só o formato do e-mail. O script confere também se o domínio existe e
-    // recebe e-mail; quando recusa por isso, devolve motivo "dominio".
     const EMAIL_FORMAT = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     const countLinks = (v) => (v.match(/https?:\/\/|www\./gi) || []).length;
     const digits = (v) => v.replace(/\D/g, '');
@@ -62,19 +60,10 @@ document.addEventListener('DOMContentLoaded', () => {
         message: (v) => { v = v.trim(); return v.length >= MESSAGE_MIN && v.length <= MESSAGE_MAX && countLinks(v) <= MAX_LINKS; },
     };
 
-    // Texto do erro do e-mail: o padrão, ou o motivo que o script devolveu
-    const EMAIL_ERRORS = {
-        formato: 'Escreva um e-mail válido, como nome@email.com.',
-        dominio: 'Este domínio não recebe e-mails. Confira o que vem depois do @.',
-    };
-    const emailError = document.getElementById('e-email');
-    const setEmailError = (reason) => { if (emailError) emailError.textContent = EMAIL_ERRORS[reason] || EMAIL_ERRORS.formato; };
-
     function check(name) {
         const el = field(name);
         const ok = rules[name](el.value);
         el.setAttribute('aria-invalid', String(!ok));
-        if (name === 'email') setEmailError('formato');
         return ok;
     }
 
@@ -196,7 +185,7 @@ document.addEventListener('DOMContentLoaded', () => {
         message: message.value.trim(),
     });
 
-    // Resposta do script: {ok, protocolo, copia} ou {ok: false, erro, campos, motivo}.
+    // Resposta do script: {ok, protocolo, copia} ou {ok: false, erro, campos}.
     // O script antigo respondia só "ok"; continua aceito.
     async function send(v) {
         const data = new URLSearchParams({
@@ -247,8 +236,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const el = name === 'tipo' ? frentes : field(name);
                 if (el) el.setAttribute('aria-invalid', 'true');
             });
-            // o script explica quando recusou o e-mail por causa do domínio (sem caixa de entrada)
-            if (result.campos.includes('email')) setEmailError(result.motivo);
             const first = form.querySelector('[aria-invalid="true"]');
             if (first) first.focus();
         }
