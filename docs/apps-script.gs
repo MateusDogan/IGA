@@ -47,7 +47,6 @@ var ENVIOS_POR_EMAIL_HORA = 3;
 var ENVIOS_TOTAL_HORA = 30;
 var TEMPO_MINIMO_MS = 3000;
 var ALERTA_RECUSAS_HORA = 15;   // recusas numa hora que disparam o alerta (no máximo um a cada 6 h)
-var DNS_CACHE_S = 21600;        // resultado da consulta do domínio fica guardado 6 h
 
 // Planilha
 var TITULOS = ['data', 'nome', 'email', 'celular', 'cidade', 'mensagem', 'protocolo', 'tipo', 'status', 'confirmado'];
@@ -60,7 +59,7 @@ var COTA_RESERVA = 10;
 
 // ==================== Entrada ====================
 
-// Envio do formulário. Responde {ok, protocolo, copia} ou {ok: false, erro, campos, motivo}.
+// Envio do formulário. Responde {ok, protocolo, copia} ou {ok: false, erro, campos}.
 function doPost(e) {
   var props = PropertiesService.getScriptProperties();
   if (props.getProperty('FORMULARIO_ABERTO') === 'false') return responder({ ok: false, erro: 'fechado' });
@@ -73,9 +72,6 @@ function doPost(e) {
   var dados = lerDados(p);
   var campos = validar(dados);
   if (campos.length) return recusar(props, { ok: false, erro: 'campos', campos: campos });
-  if (!dominioRecebeEmail(dados.email)) {
-    return recusar(props, { ok: false, erro: 'campos', campos: ['email'], motivo: 'dominio' });
-  }
   if (!dentroDoLimite(dados.email)) return recusar(props, { ok: false, erro: 'limite' });
 
   // "Editar mensagem" no site reenvia com o protocolo da anterior
@@ -146,43 +142,6 @@ function celularValido(n) {
   return true;
 }
 
-// O domínio do e-mail existe e recebe mensagens? Consulta o DNS público do Google (registro MX;
-// sem MX, um registro A também recebe, pela regra do e-mail). Domínio próprio de empresa passa
-// normalmente. O resultado fica guardado 6 h. Se a consulta falhar, aceita (melhor receber um
-// contato duvidoso que perder um real).
-function dominioRecebeEmail(email) {
-  var dominio = email.split('@')[1] || '';
-  var cache = CacheService.getScriptCache();
-  var chave = 'dns:' + dominio; // guarda 'sim' ou 'nao'
-  var guardado = cache.get(chave);
-  if (guardado !== null) return guardado === 'sim';
-  var recebe = true;
-  try {
-    var mx = consultarDns(dominio, 'MX');
-    if (mx.Status === 3) recebe = false; // domínio não existe
-    else if (mx.Status === 0 && !temRegistro(mx, 15)) {
-      var a = consultarDns(dominio, 'A');
-      if (a.Status === 0 && !temRegistro(a, 1)) recebe = false;
-    }
-  } catch (err) {
-    console.error('Consulta de DNS falhou: ' + err);
-    return true; // sem guardar: a próxima tentativa consulta de novo
-  }
-  cache.put(chave, recebe ? 'sim' : 'nao', DNS_CACHE_S);
-  return recebe;
-}
-
-function consultarDns(dominio, tipo) {
-  var res = UrlFetchApp.fetch('https://dns.google/resolve?name=' + encodeURIComponent(dominio) + '&type=' + tipo,
-    { muteHttpExceptions: true });
-  if (res.getResponseCode() !== 200) throw new Error('DNS ' + res.getResponseCode());
-  return JSON.parse(res.getContentText());
-}
-
-function temRegistro(resposta, tipoNumero) {
-  return (resposta.Answer || []).some(function (r) { return r.type === tipoNumero; });
-}
-
 // ==================== Proteção ====================
 
 // Limite de envios numa janela de uma hora (por e-mail e no total)
@@ -207,7 +166,7 @@ function recusar(props, resposta) {
   return responder(resposta);
 }
 
-// Conta recusas (robôs, campos inválidos, domínio de e-mail recusado, limite) por hora. Ao chegar em
+// Conta recusas (robôs, campos inválidos, limite) por hora. Ao chegar em
 // ALERTA_RECUSAS_HORA, avisa o escritório uma vez; o próximo aviso só sai 6 horas depois.
 function registrarRecusa(props) {
   try {
