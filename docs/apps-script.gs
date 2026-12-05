@@ -230,7 +230,8 @@ function gravarContato(props, dados, corrige, querConfirmacao) {
       email: seguro(dados.email),
       celular: seguro(dados.celular),
       cidade: seguro(dados.cidade),
-      mensagem: seguro((corrige ? '[Correção de ' + corrige + '] ' : '') + dados.mensagem),
+      // o prefixo entra depois do corte, para não comer o final da mensagem
+      mensagem: corrige ? '[Correção de ' + corrige + '] ' + dados.mensagem : seguro(dados.mensagem),
       protocolo: protocolo,
       tipo: dados.tipo,
       status: STATUS[0],

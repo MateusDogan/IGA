@@ -126,7 +126,7 @@ O site é uma página só, então concorre por uma única URL. Uma página por p
 
 ### Domínio próprio depois
 
-Fazer SEO agora no endereço do GitHub Pages não se perde. Ao configurar um domínio próprio no GitHub Pages, o endereço antigo deve redirecionar para o novo, mas confirme isso quando o domínio for configurado. Aí basta trocar o canonical, o `og:url`, o sitemap e o robots, já listados no README.
+Fazer SEO agora no endereço do GitHub Pages não se perde. Ao configurar um domínio próprio no GitHub Pages, o endereço antigo deve redirecionar para o novo, mas confirme isso quando o domínio for configurado. Aí basta trocar o canonical, o `og:url`, o sitemap e o robots, já listados em `PENDENCIAS.md`.
 
 ---
 

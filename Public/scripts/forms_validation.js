@@ -108,11 +108,18 @@ document.addEventListener('DOMContentLoaded', () => {
         if (rest.length <= split) return `(${ddd}) ${rest}`;
         return `(${ddd}) ${rest.slice(0, split)}-${rest.slice(split)}`;
     }
+    // número colado ou preenchido com o código do país: "+55 12 …" perde o 55.
+    // Sem o "+", só quando sobram dígitos demais (55 também é um DDD).
+    const localDigits = (v) => {
+        const d = digits(v);
+        const hasCountry = /^\s*\+\s*55/.test(v) || (d.length > 11 && d.startsWith('55'));
+        return hasCountry ? d.slice(2) : d;
+    };
     phone.addEventListener('input', (e) => {
         if (e.inputType && e.inputType.startsWith('delete')) return; // apagar não reformata (não "prende" no hífen)
-        phone.value = formatPhone(digits(phone.value));
+        phone.value = formatPhone(localDigits(phone.value));
     });
-    phone.addEventListener('blur', () => { phone.value = formatPhone(digits(phone.value)); });
+    phone.addEventListener('blur', () => { phone.value = formatPhone(localDigits(phone.value)); });
 
     // ---------- Contador da mensagem ----------
     const message = field('message');
