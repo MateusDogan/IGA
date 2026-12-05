@@ -1,0 +1,21 @@
+# A cada envio para o GitHub: confere links, imagens, âncoras e tags do site e roda os
+# testes das regras do formulário. Se algo falhar, o commit ganha um ❌ e o GitHub manda
+# e-mail. O site é publicado do mesmo jeito: é só um aviso.
+name: Verificar site
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Links, imagens e tags
+        run: node scripts/verificar-site.js
+      - name: Regras do formulário (site e Apps Script iguais)
+        run: node --test "tests/*.test.js"

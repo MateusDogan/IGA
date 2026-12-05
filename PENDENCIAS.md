@@ -45,9 +45,7 @@ Incluídas em 05/12/2026. Vêm da leitura do repositório, sem auditoria de dese
 
 **Qualidade técnica**
 
-- [ ] **Verificação a cada publicação**: GitHub Actions conferindo links quebrados e HTML inválido.
-- [ ] **Testes das regras do formulário**: elas existem no site e no script e podem divergir.
-- [ ] **Versão dos arquivos automática**: script para trocar o `?v=AAAAMMDD`.
+- [ ] **Validador de HTML completo** (opcional): a verificação de 05/12/2026 é um script próprio, sem dependências. Um validador como o `html-validate` pega mais casos, mas precisa ser calibrado antes de entrar no GitHub Actions.
 - [ ] **Auditoria de acessibilidade e desempenho**: Lighthouse e WCAG, com atenção ao cursor, ao carrossel, à faixa em movimento e ao contraste sobre o verde.
 
 **Conteúdo**

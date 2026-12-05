@@ -9,25 +9,9 @@ const CONTACT_EMAIL = 'iga@e-mail.com';
 //   3. a confirmação (protocolo, prazo e resumo) aparece no lugar dos campos; um erro aparece na linha do botão.
 // O que a pessoa digita fica salvo como rascunho só neste navegador até o envio.
 // As regras abaixo são as mesmas de docs/apps-script.gs. Mudou aqui, mude lá.
-document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('form');
-    if (!form) return;
-    const done = document.getElementById('form-done');
-    const field = (name) => form.elements[name];
-    const submitButton = form.querySelector('.form-submit');
-    const status = document.getElementById('form-status'); // linha ao lado do botão, lida por leitores de tela
-    const setStatus = (msg) => { if (status) status.textContent = msg; };
-    const startedAt = Date.now(); // armadilha de tempo: o script recusa envio em menos de 3 s
-
-    // Campo isca anti-spam: humanos não veem, robôs preenchem.
-    const honeypot = Object.assign(document.createElement('input'), {
-        type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off',
-    });
-    honeypot.setAttribute('aria-hidden', 'true');
-    honeypot.style.cssText = 'position:absolute;left:-9999px;opacity:0;height:0;width:0;';
-    form.appendChild(honeypot);
-
-    // ---------- Regras ----------
+// ---------- Regras ----------
+// Fora do DOMContentLoaded para os testes (tests/regras-formulario.test.js) usarem sem navegador.
+const FORM_RULES = (() => {
     const MESSAGE_MIN = 20;
     const MESSAGE_MAX = 3000;
     const MAX_LINKS = 3;
@@ -59,6 +43,28 @@ document.addEventListener('DOMContentLoaded', () => {
         city: (v) => v.trim().length <= 100,
         message: (v) => { v = v.trim(); return v.length >= MESSAGE_MIN && v.length <= MESSAGE_MAX && countLinks(v) <= MAX_LINKS; },
     };
+    return { rules, digits, MESSAGE_MIN, MESSAGE_MAX };
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('form');
+    if (!form) return;
+    const done = document.getElementById('form-done');
+    const field = (name) => form.elements[name];
+    const submitButton = form.querySelector('.form-submit');
+    const status = document.getElementById('form-status'); // linha ao lado do botão, lida por leitores de tela
+    const setStatus = (msg) => { if (status) status.textContent = msg; };
+    const startedAt = Date.now(); // armadilha de tempo: o script recusa envio em menos de 3 s
+
+    // Campo isca anti-spam: humanos não veem, robôs preenchem.
+    const honeypot = Object.assign(document.createElement('input'), {
+        type: 'text', name: 'website', tabIndex: -1, autocomplete: 'off',
+    });
+    honeypot.setAttribute('aria-hidden', 'true');
+    honeypot.style.cssText = 'position:absolute;left:-9999px;opacity:0;height:0;width:0;';
+    form.appendChild(honeypot);
+
+    const { rules, digits, MESSAGE_MIN, MESSAGE_MAX } = FORM_RULES;
 
     function check(name) {
         const el = field(name);
