@@ -62,7 +62,8 @@ O site não tem etapa de build nem gerenciador de pacotes (sem npm, sem bundler)
 - **Foto de projeto**: em Projetos, troque o `src` e o `alt` do `<img>`, o carimbo da `<figcaption>` (nome, tipo, local, área, ano) e o texto em `.portfolio-details`. O número da prancha é automático e a galeria lê tudo isso sozinha.
 - **Foto do hero**: cada `<img class="hero-slide">` tem `data-name` e `data-meta`, que viram a legenda. Cada foto fica num `<picture>` com uma versão retrato (`*-retrato.webp`, recorte central de 4:5) para celular em pé; ao trocar a foto, gere o recorte também. Com uma foto só, a troca automática desliga.
 - **Links de contato**: edite só a aba `#social-links` em `index.html`. No celular e no tablet o site copia esses links para o rodapé e para o formulário. Os links das colunas do rodapé do desktop ficam em `#footer-row` e precisam ser trocados também.
-- **Versão dos arquivos**: todo CSS e JS em `index.html` termina em `?v=AAAAMMDD` (hoje `?v=20261205b`; acrescente uma letra para mais de uma publicação no mesmo dia). Troque esse valor em todos os links a cada publicação. Sem isso, o navegador de quem já visitou o site continua usando os arquivos antigos.
+- **Versão dos arquivos**: todo CSS e JS em `index.html` termina em `?v=AAAAMMDD` (com uma letra quando há mais de uma publicação no dia). Antes de publicar uma mudança, rode `node scripts/nova-versao.js`: ele troca o `?v=` de todos os links e a data do `sitemap.xml`. Sem isso, o navegador de quem já visitou o site continua usando os arquivos antigos.
+- **Verificação**: `node scripts/verificar-site.js` confere arquivos citados, âncoras, `alt` das imagens e tags abertas e fechadas; `node --test "tests/*.test.js"` confere que as regras do formulário são iguais no site e no Apps Script. O GitHub roda os dois a cada envio (`.github/workflows/verificar.yml`) e mostra ❌ no commit se algo falhar. Precisa do Node 22 ou mais novo.
 
 ### Cursor
 
