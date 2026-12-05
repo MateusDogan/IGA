@@ -3,8 +3,9 @@
   width: 100%;
   overflow: hidden;
   box-sizing: border-box;
-  padding: 20px 0;
-  margin: 10px 0;
+  /* Respiro igual em cima e embaixo: sobe metade do respiro do Escritório e devolve a mesma medida embaixo */
+  padding: 0 0 calc(var(--space-section) / 2);
+  margin: calc(var(--space-section) / -2) 0 0;
   position: relative;
 }
 
@@ -31,7 +32,7 @@
 /* Logos das marcas (quando entrarem): mesma altura, em tom do texto, coloridos ao passar o mouse */
 .marquee-logo {
   display: inline-block;
-  height: 3rem;
+  height: 4rem;
   width: auto;
   margin: 0 2.5rem;
   vertical-align: middle;

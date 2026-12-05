@@ -1,6 +1,6 @@
 # Pendências
 
-Lista revisada em 05/12/2026 (os itens da planilha e do Apps Script não foram conferidos nessa data). Próximo passo: publicar de novo o script, agora sem a conferência do domínio, e testar o e-mail para quem enviou (bloco 1), enquanto o escritório reúne o conteúdo (bloco 2). Só entra aqui o que ainda falta e foi confirmado para o projeto. O que ficou de fora está no fim, em "Fora do projeto por enquanto".
+Lista revisada em 05/12/2026, à tarde (os itens da planilha e do Apps Script não foram conferidos nessa data). Próximo passo: publicar de novo o script, agora sem a conferência do domínio, e testar o e-mail para quem enviou (bloco 1), enquanto o escritório reúne o conteúdo (bloco 2). Só entra aqui o que ainda falta e foi confirmado para o projeto. O que ficou de fora está no fim, em "Fora do projeto por enquanto".
 
 ## 1. Formulário: e-mail para quem enviou (você)
 
@@ -11,26 +11,19 @@ Lista revisada em 05/12/2026 (os itens da planilha e do Apps Script não foram c
 
 ## 2. Conteúdo do escritório
 
-- [ ] **Imagens em alta**: Projetos e o hero usam renders tirados do Instagram (Residência CP, Salão JM e Estande Alux), com 900 a 1440 px. Pedir os arquivos originais e, se houver, fotos de obra pronta.
 - [ ] **Projetos de design gráfico**: não há nenhum no site. O texto de Projetos diz "casas, interiores e estandes" até chegar algum.
 - [ ] **Confirmar textos**: nomes, locais e textos dos projetos (vieram das legendas do Instagram), bios da equipe (resumidas do Instagram), textos do escritório e dos serviços (escritos para o site) e as quatro etapas de cada frente em "Do traço à entrega".
-- [ ] **Primeira foto do hero**: a legenda é genérica ("Projeto 1 · Arquitetura, 2025"). Pedir o nome e o ano do projeto e trocar `data-name`, `data-meta` e o `alt` em `index.html`.
-- [ ] **Área dos projetos**: m² de cada um, para o carimbo. Campo vazio não aparece.
 - [ ] **Contatos reais**: e-mail e telefone são provisórios (`iga@e-mail.com`, `+55 01 29876-5432`) e o LinkedIn aponta para a página inicial da rede. Aparecem em `index.html` (aba de contato e rodapé), em `privacidade.html` e em `CONTACT_EMAIL`, no topo de `forms_validation.js`.
-- [ ] **Endereço e região**: rua e CEP, para trocar `Organization` por `LocalBusiness` nos dados estruturados. Confirmar se o escritório quer dizer que atende a região (os projetos estão em Sorocaba e São Paulo).
-- [ ] **Faixa de marcas**: mostra "Outro Ipsum." repetido. Trocar pelos logos dos clientes (exemplo `nome.svg` comentado em `index.html`) ou por uma frase real.
 - [ ] **Perfil da Empresa no Google e Google Search Console**: criados pelo escritório. Funcionam no endereço atual. A meta tag do Search Console vai no `<head>`.
-- [ ] **Licença e marca**: `LICENSE` reserva todos os direitos a Mateus Dogan e IGA Arquitetura. Falta o nome legal do escritório, o acordo por escrito sobre a titularidade e, se quiserem, o registro da marca no INPI.
+- [ ] **Licença e marca**: o `LICENSE` já está pronto (direitos de Mateus Dogan e IGA Arquitetura, nome legal confirmado em 05/12/2026). Falta só um acordo simples por escrito, até por e-mail, dizendo de quem é o site (código e design) e que o escritório autoriza usar as fotos, os renders e os nomes dos clientes. O registro da marca no INPI é opcional.
 
-## 3. Depende de conta ou domínio
+## 3. Depende de conta
 
-- [ ] **Cloudflare Turnstile**: verificação anti-robô conferida pelo script. Depende de uma conta gratuita na Cloudflare, criada pelo escritório, e do domínio próprio. A chave pública vai no site; a secreta, nas Propriedades do script. Até lá, o e-mail para quem enviou se apoia no limite de envios (3 por hora por e-mail, 30 no total) e nas armadilhas contra robôs. Se houver abuso, `CONFIRMACAO` = `false` desliga esse e-mail na hora.
-- [ ] **Domínio**: se houver, trocar `mateusdogan.github.io/IGA/` no `<head>` de `index.html` (`canonical`, `og:url`, `og:image`), em `robots.txt` e em `sitemap.xml`, nos caminhos `/IGA/` de `404.html` (ícone, fontes e link de volta), em `SITE_URL` de `docs/apps-script.gs`, e configurar no GitHub Pages.
+- [ ] **Cloudflare Turnstile**: verificação anti-robô conferida pelo script. Depende de uma conta gratuita na Cloudflare, criada pelo escritório; funciona no endereço do GitHub Pages. A chave pública vai no site; a secreta, nas Propriedades do script. Até lá, o e-mail para quem enviou se apoia no limite de envios (3 por hora por e-mail, 30 no total) e nas armadilhas contra robôs. Se houver abuso, `CONFIRMACAO` = `false` desliga esse e-mail na hora.
 
 ## 4. Antes de publicar de vez
 
-- [ ] **Data no sitemap**: o `lastmod` de `sitemap.xml` está em 24/11/2026, anterior às últimas mudanças. Atualizar na publicação.
-- [ ] **Política de privacidade**: revisão jurídica de `privacidade.html`. Ela já cita a planilha do Google, as fontes locais, o rascunho salvo no navegador e o e-mail de confirmação.
+- [ ] **Política de privacidade**: reescrita em 05/12/2026, simples e com base legal, ANPD e servidores do Google fora do Brasil. Falta o e-mail real (ver "Contatos reais") e, se quiserem, revisão jurídica.
 - [ ] **Teste em aparelhos reais**: iPhone, Android e Safari no Mac (menu, galeria e seus controles, formulário, rodapé, rascunho, hero em pé, navbar ao rolar).
 
 ## 5. Investigar depois
@@ -43,14 +36,12 @@ Incluídas em 05/12/2026. Vêm da leitura do repositório, sem auditoria de dese
 
 **Antes de código (conversa com o escritório)**
 
-- [ ] **Domínio e e-mail próprios**: tratar como requisito, com SPF, DKIM e DMARC. Os arquivos a trocar estão em "Domínio" (bloco 3).
-- [ ] **Contas em nome do escritório**: confirmar quem é dono e quem tem acesso ao repositório, à hospedagem, à planilha, ao Apps Script e ao domínio.
-- [ ] **Acordo por escrito**: titularidade do site (ver "Licença e marca", bloco 2) e autorização para usar fotos, renders e nomes de clientes.
+- [ ] **Contas em nome do escritório**: confirmar quem é dono e quem tem acesso ao repositório, à hospedagem, à planilha e ao Apps Script.
 
 **Operação**
 
 - [ ] **Aviso de falha e cópia dos contatos**: teste mensal do formulário e cópia periódica da planilha.
-- [ ] **Prazo para apagar dados**: por quanto tempo guardar os contatos e como atender pedido de exclusão (LGPD). Limpeza manual.
+- [ ] **Prazo para apagar dados**: por quanto tempo guardar os contatos e como atender pedido de exclusão (LGPD). Limpeza manual. Há uma especificação e um plano de exclusão automática em `docs/superpowers/` (05/12/2026), ainda não implementados: decidir se seguem.
 
 **Qualidade técnica**
 
@@ -74,4 +65,9 @@ Podem voltar se o escritório pedir.
 - Campos de orçamento, prazo e área no formulário; anexos no Drive (25/11/2026).
 - Botão de WhatsApp, agendamento de conversa e registro de consentimento LGPD com limpeza automática (25/11/2026).
 - Estatísticas de visitas (25/11/2026).
-- Esconder a faixa de marcas: ela fica até chegarem os logos (25/11/2026).
+- Domínio próprio: o site fica em `mateusdogan.github.io/IGA/` (decidido em 05/12/2026).
+- Endereço físico: a equipe trabalha remotamente; o site diz só Campinas, SP (05/12/2026).
+- Apto Natu 53 (reforma em Piracicaba): o Instagram só tem stories da obra, sem fotos do apartamento pronto (05/12/2026).
+- Faixa de marcas: fica com os 10 logos fictícios de `Public/assets/marcas/` (decidido em 05/12/2026).
+- Área (m²) dos projetos: o escritório não vai informar; o carimbo segue sem área (05/12/2026).
+- Imagens em alta: não há originais; ficam os renders do Instagram, que já estão todos no site, em `Public/assets/projetos/` (05/12/2026).

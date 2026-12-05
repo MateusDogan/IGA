@@ -165,6 +165,8 @@
     display: grid;
     grid-template-columns: minmax(15rem, 0.3fr) minmax(0, 1.7fr);
     align-items: center;
+    /* sobra da altura mínima vai para cima: embaixo fica só o respiro, igual ao da faixa de marcas */
+    align-content: end;
     gap: clamp(2.5rem, 5vw, 5rem);
     min-height: 100vh;
     min-height: 100svh;
