@@ -1,27 +1,13 @@
-MIT License
+Copyright (c) 2025-2026 Mateus Dogan e IGA Arquitetura.
+Todos os direitos reservados.
 
-Copyright (c) 2025 Mateus Dogan
+Nenhuma parte deste repositório (código, design, textos, imagens, fotos,
+renders, logotipos e demais materiais) pode ser copiada, modificada,
+distribuída, publicada, sublicenciada, vendida ou usada em outro projeto sem
+autorização prévia e por escrito dos titulares.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+O acesso público ao repositório ou ao site não concede nenhuma licença de uso.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-## ⚠️ Usage Restrictions  
-This repository's **code** is MIT-licensed, but the **design, branding, and content** are proprietary assets of IGA Arquitetura.  
-- You may **use, modify, and distribute the code** under MIT terms.  
-- You **may not** replicate the visual design, branding, or content without written permission.  
-- Unauthorized use of the client's assets may result in legal action.  
+Materiais de terceiros não são abrangidos por este aviso e seguem as próprias
+licenças. As fontes em Public/assets/fontes/ são distribuídas sob a SIL Open
+Font License (arquivos OFL-*.txt).

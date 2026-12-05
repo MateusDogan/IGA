@@ -21,7 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Link compartilhado com # (ex.: .../#Projects): abre direto na seção,
     // sem a rolagem suave, depois que as fontes e o layout assentam.
     if (location.hash) {
-        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        let id = location.hash.slice(1);
+        try { id = decodeURIComponent(id); } catch { /* % solto no endereço: usa como veio */ }
+        const target = document.getElementById(id);
         if (target) {
             window.addEventListener('load', () => {
                 const html = document.documentElement;
