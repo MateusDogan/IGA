@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let project = 0;
     let photo = 0;
+    let target = null; // foto de destino durante uma troca animada
     let opener = null;
     let openedByKeyboard = false;
 
@@ -40,6 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function goTo(index, smooth = true) {
         const n = projects[project].photos.length;
         const i = (index + n) % n;
+        const moving = smooth && !reduce.matches && i !== photo;
+        target = moving ? i : null; // até chegar, a rolagem não remarca as bolinhas do caminho
         track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
         mark(i);
     }
@@ -83,15 +86,14 @@ document.addEventListener('DOMContentLoaded', () => {
         goTo(photoIndex, false);
     }
 
-    // Arrastar/rolar o carrossel (dedo ou trackpad) também atualiza a bolinha
-    let scrollTimer = 0;
+    // Arrastar/rolar o carrossel (dedo ou trackpad): a bolinha acompanha, já no meio do caminho
     track.addEventListener('scroll', () => {
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => {
-            const i = Math.round(track.scrollLeft / track.clientWidth);
-            if (i !== photo) mark(i);
-        }, 80);
+        const i = Math.round(track.scrollLeft / track.clientWidth);
+        if (target !== null) { if (i === target) target = null; return; }
+        if (i !== photo) mark(i);
     }, { passive: true });
+    // um toque no meio de uma troca devolve o controle ao dedo
+    track.addEventListener('pointerdown', () => { target = null; });
 
     triggers.forEach((trigger) => {
         trigger.addEventListener('click', (e) => {

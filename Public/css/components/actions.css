@@ -29,14 +29,19 @@
   color: inherit;
   text-align: center;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.15s ease;
 }
 .segmented input:checked + span,
 .segmented button[aria-selected="true"] { background: var(--seg-on-bg); color: var(--seg-on-fg); }
-.segmented label:hover > span,
-.segmented button:hover { background: rgba(242, 232, 220, 0.12); }
-.segmented input:checked + span:hover,
-.segmented button[aria-selected="true"]:hover { background: var(--seg-on-bg); }
+@media (hover: hover) { /* no toque o hover "gruda" depois de desmarcar */
+  .segmented label:hover > span,
+  .segmented button:hover { background: rgba(242, 232, 220, 0.12); }
+  .segmented input:checked + span:hover,
+  .segmented button[aria-selected="true"]:hover { background: var(--seg-on-bg); }
+}
+.segmented input:active + span,
+.segmented button:active { transform: scale(0.97); }
 .segmented input:focus-visible + span,
 .segmented button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 

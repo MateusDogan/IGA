@@ -340,14 +340,17 @@
   content: '';
   width: 0.4rem;
   height: 0.4rem;
-  border-radius: 50%;
+  border-radius: 999px;
   background: #fff;
   opacity: 0.5;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.3s ease, width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.pop-dot[aria-current="true"]::before { opacity: 1; transform: scale(1.3); }
+/* a atual estica em traço: a troca acompanha o dedo */
+.pop-dot { transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pop-dot[aria-current="true"] { width: 1.8rem; }
+.pop-dot[aria-current="true"]::before { width: 1.2rem; opacity: 1; }
 .pop-dot:hover::before { opacity: 0.85; }
-.pop-dot:focus-visible { outline: 2px solid #fff; outline-offset: 0; border-radius: 50%; }
+.pop-dot:focus-visible { outline: 2px solid #fff; outline-offset: 0; border-radius: 999px; }
 .gallery.is-single .pop-arrow, .gallery.is-single .pop-dots { display: none; }
 
 /* Texto: história e ficha técnica, rolam sozinhos se forem longos */
@@ -411,7 +414,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .gallery[open] .pop-gallery { animation: none; }
-  .pop-arrow, .pop-dot::before { transition: none; }
+  .pop-arrow, .pop-dot, .pop-dot::before { transition: none; }
 }
 
 /* Celular e tablet em pé: foto em cima (formato da foto), texto embaixo rolando junto */
@@ -421,6 +424,14 @@
   .pop-photos { aspect-ratio: 16 / 10; }
   .pop-arrow { opacity: 0.85; }
   .pop-info { padding: 1.25rem 1.25rem 1rem; }
+}
+/* Celular: o projeto ocupa a tela inteira; o X fica sobre a foto */
+@media (max-width: 560px) {
+  .gallery { height: 100dvh; }
+  .gallery[open] { padding: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: stretch; }
+  .pop-gallery { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+  .pop-photos { aspect-ratio: 4 / 3; max-height: 50dvh; }
+  .gallery-close { top: 0.6rem; background: rgba(20, 17, 15, 0.55); }
 }
 /* Celular: sem setas (arrasta com o dedo ou toca nas bolinhas) */
 @media (max-width: 560px) and (hover: none) {

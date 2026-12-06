@@ -17,7 +17,7 @@ const { gerar, saida } = require('./gerar-css');
 fs.writeFileSync(saida, gerar());
 
 const index = fs.readFileSync(indexPath, 'utf8');
-const atuais = [...new Set([...index.matchAll(/\?v=(\d{8}[a-z]?)/g)].map((m) => m[1]))];
+const atuais = [...new Set([...index.matchAll(/\?v=(\d{8}[a-z]*)/g)].map((m) => m[1]))];
 if (!atuais.length) throw new Error('Nenhum ?v= encontrado em index.html');
 
 // Próxima versão: a data de hoje, ou a próxima letra se hoje já foi usado
@@ -25,13 +25,14 @@ const deHoje = atuais.filter((v) => v.startsWith(hoje)).sort();
 let nova = hoje;
 if (deHoje.length) {
   const ultima = deHoje[deHoje.length - 1];
-  const letra = ultima.length > 8 ? ultima[8] : 'a';
-  if (letra === 'z') throw new Error('Letras do dia esgotadas');
-  nova = hoje + String.fromCharCode(letra.charCodeAt(0) + 1);
+  const letras = ultima.slice(8) || 'a';
+  const fim = letras.slice(-1);
+  // depois do z, acrescenta outra letra (z → za → zb...)
+  nova = hoje + (fim === 'z' ? letras + 'a' : letras.slice(0, -1) + String.fromCharCode(fim.charCodeAt(0) + 1));
 }
 
-const novoIndex = index.replace(/\?v=\d{8}[a-z]?/g, `?v=${nova}`);
-const trocas = (index.match(/\?v=\d{8}[a-z]?/g) || []).length;
+const novoIndex = index.replace(/\?v=\d{8}[a-z]*/g, `?v=${nova}`);
+const trocas = (index.match(/\?v=\d{8}[a-z]*/g) || []).length;
 fs.writeFileSync(indexPath, novoIndex);
 
 const sitemap = fs.readFileSync(sitemapPath, 'utf8');

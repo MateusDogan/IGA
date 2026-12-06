@@ -199,6 +199,10 @@
 }
 .frentes .segmented { min-height: calc(3rem + 2px); border-radius: 4px; overflow: hidden; color: var(--white); } /* mesma altura de um campo (padding 0,8rem x2 + linha 1,4rem + borda) */
 .frentes .segmented span { padding-inline: 0.25rem; font-size: 0.8rem; white-space: nowrap; }
+@media (max-width: 699px) { /* no toque: mesma altura das abas de "Do traço à entrega" */
+  .frentes .segmented { min-height: 3.5rem; }
+  .frentes .segmented span { font-size: 0.9rem; }
+}
 .frentes[aria-invalid="true"] .segmented { border-color: var(--argila); box-shadow: inset 0 0 0 1px var(--argila); }
 .frentes[aria-invalid="true"] .field-error { display: block; }
 /* Contador da mensagem (forms_validation.js); some quando o erro aparece */

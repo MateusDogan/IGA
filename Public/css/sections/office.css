@@ -103,12 +103,15 @@
   transform: translateY(0.75rem);
   transition: transform 0.4s ease;
 }
-.container-profile:hover .photo-card,
+/* Hover só onde há mouse: no toque ele "gruda" e a bio não fecharia (team.js usa .is-open) */
+@media (hover: hover) {
+  .container-profile:hover .photo-card { transform: scale(1.04); }
+  .container-profile:hover .hide { opacity: 1; }
+  .container-profile:hover .hide p { transform: none; }
+}
 .container-profile:focus-visible .photo-card { transform: scale(1.04); }
-.container-profile:hover .hide,
-.container-profile:focus-within .hide { opacity: 1; }
-.container-profile:hover .hide p,
-.container-profile:focus-within .hide p { transform: none; }
+.container-profile:focus-visible .hide { opacity: 1; }
+.container-profile:focus-visible .hide p { transform: none; }
 
 /* Legenda sempre visível */
 .member figcaption {
@@ -191,28 +194,10 @@
   .hide { padding: 1rem; }
   .hide p { font-size: 0.85rem; }
 }
-/* Toque: um + no canto avisa que a foto abre a bio; tocar de novo fecha */
+/* Toque: tocar na foto abre a bio, tocar de novo fecha */
+.container-profile { -webkit-tap-highlight-color: transparent; }
 .container-profile.is-open .hide { opacity: 1; }
 .container-profile.is-open .hide p { transform: none; }
-@media (hover: none) {
-  .container-profile::after {
-    content: '+';
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    background: rgba(242, 240, 239, 0.9);
-    color: var(--night);
-    font: 300 1.4rem/1 'Jost', sans-serif;
-    transition: transform 0.3s ease;
-  }
-  .container-profile.is-open::after { transform: rotate(45deg); }
-}
 @media (prefers-reduced-motion: reduce) {
   .photo-card, .hide, .hide p { transition: none; }
 }
