@@ -1,56 +1,127 @@
-// Galeria dos projetos: clicar numa foto de "Projetos" abre a imagem em tela cheia,
-// com o texto do projeto ao lado, setas (botões e teclado) para passar entre os projetos e Esc para fechar.
-// Usa as fotos e legendas que já estão em #Projects; nada para configurar aqui.
+// Galeria dos projetos (pop-gallery): clicar numa foto de "Projetos" abre o projeto num
+// cartão sobre o fundo desfocado. À esquerda, as fotos em carrossel: setas sobre a foto,
+// bolinhas embaixo e arrastar com o dedo no celular. Depois da última foto volta para a
+// primeira do mesmo projeto. À direita, a história e a ficha técnica, com botões discretos
+// para o projeto anterior/próximo. Teclado: ← → trocam a foto, Esc fecha.
+// Fotos e textos vêm de .portfolio-projects em index.html.
 document.addEventListener('DOMContentLoaded', () => {
     const dialog = document.getElementById('gallery');
     const triggers = [...document.querySelectorAll('.portfolio-open')];
     if (!dialog || !triggers.length || typeof dialog.showModal !== 'function') return;
 
-    const img = dialog.querySelector('.gallery-img');
-    const title = dialog.querySelector('.gallery-title');
-    const meta = dialog.querySelector('.gallery-meta');
-    const text = dialog.querySelector('.gallery-text');
+    const FICHA = [['tipo', 'Tipo'], ['local', 'Local'], ['ano', 'Ano'], ['area', 'Área']];
+    const projects = [...document.querySelectorAll('.portfolio-projects > [data-projeto]')].map((el) => ({
+        id: el.dataset.projeto,
+        name: el.dataset.nome,
+        facts: FICHA.filter(([k]) => el.dataset[k]).map(([k, label]) => [label, el.dataset[k]]),
+        story: el.querySelector('.projeto-texto').innerHTML,
+        photos: [...el.querySelectorAll('img')].map((im) => ({ src: im.getAttribute('src'), alt: im.alt })),
+    }));
+    if (!projects.length) return;
+
+    const track = dialog.querySelector('.pop-track');
+    const dots = dialog.querySelector('.pop-dots');
+    const title = dialog.querySelector('.pop-title');
+    const story = dialog.querySelector('.pop-story');
+    const sheet = dialog.querySelector('.pop-sheet');
     const closeBtn = dialog.querySelector('.gallery-close');
-    let current = 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let project = 0;
+    let photo = 0;
     let opener = null;
     let openedByKeyboard = false;
 
-    function show(index) {
-        current = (index + triggers.length) % triggers.length;
-        const item = triggers[current].closest('.portfolio-item');
-        const photo = triggers[current].querySelector('img');
-        const details = item.querySelector('.portfolio-details');
-        img.src = photo.currentSrc || photo.src;
-        img.alt = photo.alt;
-        title.textContent = item.querySelector('figcaption h3').textContent;
-        // carimbo da legenda (tipo, local, área, ano) e número da prancha
-        const stamp = item.querySelector('figcaption dl');
-        meta.replaceChildren(stamp ? stamp.cloneNode(true) : '');
-        meta.dataset.sheet = String(current + 1).padStart(2, '0');
-        text.innerHTML = details ? details.innerHTML : '';
+    function mark(index) {
+        photo = index;
+        dots.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
     }
 
-    triggers.forEach((trigger, i) => {
+    // Vai até a foto (em laço dentro do projeto). smooth=false para abrir já na foto certa.
+    function goTo(index, smooth = true) {
+        const n = projects[project].photos.length;
+        const i = (index + n) % n;
+        track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+        mark(i);
+    }
+
+    function showProject(index, photoIndex = 0) {
+        project = (index + projects.length) % projects.length;
+        const p = projects[project];
+        title.textContent = p.name;
+        story.innerHTML = p.story;
+        sheet.replaceChildren(...p.facts.map(([label, value]) => {
+            const row = document.createElement('div');
+            const dt = document.createElement('dt');
+            const dd = document.createElement('dd');
+            dt.textContent = label;
+            dd.textContent = value;
+            row.append(dt, dd);
+            return row;
+        }));
+        track.replaceChildren(...p.photos.map((ph, i) => {
+            const slide = document.createElement('div');
+            slide.className = 'pop-slide';
+            slide.setAttribute('aria-roledescription', 'foto');
+            slide.setAttribute('aria-label', `${i + 1} de ${p.photos.length}`);
+            const im = document.createElement('img');
+            im.src = ph.src;
+            im.alt = ph.alt;
+            im.decoding = 'async';
+            slide.appendChild(im);
+            return slide;
+        }));
+        dots.replaceChildren(...p.photos.map((ph, i) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'pop-dot';
+            b.setAttribute('aria-label', `Foto ${i + 1} de ${p.photos.length}`);
+            b.addEventListener('click', () => goTo(i));
+            return b;
+        }));
+        dialog.classList.toggle('is-single', p.photos.length < 2);
+        dialog.setAttribute('aria-label', p.name);
+        goTo(photoIndex, false);
+    }
+
+    // Arrastar/rolar o carrossel (dedo ou trackpad) também atualiza a bolinha
+    let scrollTimer = 0;
+    track.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+            const i = Math.round(track.scrollLeft / track.clientWidth);
+            if (i !== photo) mark(i);
+        }, 80);
+    }, { passive: true });
+
+    triggers.forEach((trigger) => {
         trigger.addEventListener('click', (e) => {
             opener = trigger;
             openedByKeyboard = e.detail === 0; // Enter/Espaço geram clique sem contagem de cliques
-            show(i);
-            dialog.showModal();
+            const id = trigger.closest('.portfolio-item').dataset.projeto;
+            const index = Math.max(0, projects.findIndex((p) => p.id === id));
+            const src = trigger.querySelector('img').getAttribute('src');
+            dialog.showModal(); // abre antes de posicionar: fechado, o carrossel não tem largura
+            showProject(index, Math.max(0, projects[index].photos.findIndex((ph) => ph.src === src)));
             closeBtn.focus();
         });
     });
 
-    dialog.querySelector('.gallery-prev').addEventListener('click', () => show(current - 1));
-    dialog.querySelector('.gallery-next').addEventListener('click', () => show(current + 1));
+    dialog.querySelector('.pop-prev').addEventListener('click', () => goTo(photo - 1));
+    dialog.querySelector('.pop-next').addEventListener('click', () => goTo(photo + 1));
+    dialog.querySelector('.pop-project-prev').addEventListener('click', () => showProject(project - 1));
+    dialog.querySelector('.pop-project-next').addEventListener('click', () => showProject(project + 1));
     closeBtn.addEventListener('click', () => dialog.close());
 
-    // clique no fundo escuro fecha
+    // clique fora do cartão fecha
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
     dialog.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') show(current - 1);
-        if (e.key === 'ArrowRight') show(current + 1);
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(photo - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(photo + 1); }
     });
+
+    // janela mudou de tamanho: mantém a foto atual enquadrada
+    window.addEventListener('resize', () => { if (dialog.open) goTo(photo, false); });
 
     // Aberta pelo teclado: o foco volta para a foto que abriu a galeria (com a moldura de foco).
     // Aberta com o mouse: o foco sai da foto, para a moldura não ficar presa depois que o mouse sai.

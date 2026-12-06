@@ -62,23 +62,23 @@
     <!-- O "?v=" nos CSS e scripts força o navegador a baixar a versão nova depois de
          cada publicação. Ao publicar uma mudança, troque a data em todos (busca e troca). -->
     <!-- Base: paleta, tipografia e reset -->
-    <link rel="stylesheet" href="Public/css/base/colors.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/base/fonts.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/base/style.css?v=20261206c">
+    <link rel="stylesheet" href="Public/css/base/colors.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/base/fonts.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/base/style.css?v=20261206e">
     <!-- Componentes usados em várias partes -->
-    <link rel="stylesheet" href="Public/css/components/navbar.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/components/mouse.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/components/marquee.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/components/scrollbar.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/components/actions.css?v=20261206c">
+    <link rel="stylesheet" href="Public/css/components/navbar.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/components/mouse.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/components/marquee.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/components/scrollbar.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/components/actions.css?v=20261206e">
     <!-- Seções, na ordem da página -->
-    <link rel="stylesheet" href="Public/css/sections/hero.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/sections/services.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/sections/portfolio.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/sections/process.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/sections/office.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/sections/contact.css?v=20261206c">
-    <link rel="stylesheet" href="Public/css/sections/footer.css?v=20261206c">
+    <link rel="stylesheet" href="Public/css/sections/hero.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/sections/services.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/sections/portfolio.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/sections/process.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/sections/office.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/sections/contact.css?v=20261206e">
+    <link rel="stylesheet" href="Public/css/sections/footer.css?v=20261206e">
 
 </head>
 <body>
@@ -198,8 +198,8 @@
     <!-- As imagens "generico-*" são ilustrações provisórias. Para trocar: mude o src e o alt do <img>
          (e width/height) e os dados do carimbo na legenda: nome, tipo, local ("Cidade, UF"), área ("180 m²")
          e ano. Campo vazio não aparece; o número da prancha (01, 02…) é automático. Clicar na foto abre a
-         galeria em tela cheia (Public/scripts/gallery.js), que usa a foto, o carimbo e o texto completo
-         (.portfolio-details) de cada item.
+         galeria em tela cheia (Public/scripts/gallery.js) com o projeto inteiro: o carimbo do item clicado,
+         o texto e todas as fotos do projeto, que ficam em .portfolio-projects (ligados por data-projeto).
          Os textos são provisórios: o resumo aparece sobre a foto ao passar o mouse; o texto completo, na galeria. -->
     <section id="Projects">
         <div class="portfolio-intro">
@@ -207,41 +207,51 @@
             <p>Uma seleção de trabalhos do escritório, entre casas, interiores e estandes.</p>
         </div>
         <div class="portfolio-grid">
-            <figure class="portfolio-item reveal portfolio-item--l">
+            <figure class="portfolio-item reveal portfolio-item--l" data-projeto="residencia-cp">
                 <button class="portfolio-open" type="button" aria-label="Ampliar foto do projeto"><span class="portfolio-photo"><img src="Public/assets/projetos/residencia-cp/area-externa.webp" width="1440" height="810" alt="Área externa da Residência CP, com piscina, deque e pergolado ligado à cozinha" loading="lazy" decoding="async"><span class="portfolio-overlay">Área gourmet aberta para a piscina.</span></span></button>
                 <figcaption class="stamp"><h3>Residência CP, área externa</h3><dl><div><dt>Tipo</dt><dd>Arquitetura</dd></div><div><dt>Local</dt><dd>Sorocaba, SP</dd></div><div><dt>Área</dt><dd></dd></div><div><dt>Ano</dt><dd>2024</dd></div></dl></figcaption>
-                <div class="portfolio-details" hidden><p>A área externa foi desenhada em integração total com a cozinha e funciona como área gourmet. Era o ambiente mais esperado pelos clientes.</p><p>O pergolado, o deque e a piscina formam um único espaço de convívio, aberto para a luz natural.</p></div>
             </figure>
-            <figure class="portfolio-item reveal portfolio-item--m">
+            <figure class="portfolio-item reveal portfolio-item--m" data-projeto="salao-jm">
                 <button class="portfolio-open" type="button" aria-label="Ampliar foto do projeto"><span class="portfolio-photo"><img src="Public/assets/projetos/salao-jm/recepcao-curva.webp" width="1440" height="811" alt="Recepção do Salão JM, com balcão curvo em textura de mármore e nicho iluminado com plantas" loading="lazy" decoding="async" style="object-position: left center"><span class="portfolio-overlay">Linhas curvas, materiais naturais e luz acolhedora.</span></span></button>
                 <figcaption class="stamp"><h3>Salão JM, recepção</h3><dl><div><dt>Tipo</dt><dd>Interiores</dd></div><div><dt>Local</dt><dd>São Paulo, SP</dd></div><div><dt>Área</dt><dd></dd></div><div><dt>Ano</dt><dd>2024</dd></div></dl></figcaption>
-                <div class="portfolio-details" hidden><p>Proposta para um salão de beleza em Pinheiros que une materiais naturais, linhas curvas e iluminação acolhedora, para criar um ambiente sofisticado e convidativo.</p><p>A recepção em elementos curvos, com textura de mármore, e o detalhe de luz na parede dão a primeira impressão do salão.</p></div>
             </figure>
-            <figure class="portfolio-item reveal portfolio-item--s">
+            <figure class="portfolio-item reveal portfolio-item--s" data-projeto="salao-jm">
                 <button class="portfolio-open" type="button" aria-label="Ampliar foto do projeto"><span class="portfolio-photo"><img src="Public/assets/projetos/salao-jm/recepcao.webp" width="960" height="540" alt="Espera do Salão JM, com poltrona clara, tapete redondo e painel com retrato" loading="lazy" decoding="async"><span class="portfolio-overlay">Conforto e privacidade na chegada.</span></span></button>
                 <figcaption class="stamp"><h3>Salão JM, espera</h3><dl><div><dt>Tipo</dt><dd>Interiores</dd></div><div><dt>Local</dt><dd>São Paulo, SP</dd></div><div><dt>Área</dt><dd></dd></div><div><dt>Ano</dt><dd>2024</dd></div></dl></figcaption>
-                <div class="portfolio-details" hidden><p>Na recepção, os elementos foram pensados para aliar conforto, funcionalidade e estilo.</p><p>A cortina equilibra a privacidade do ambiente com a curiosidade de quem passa pela rua.</p></div>
             </figure>
-            <figure class="portfolio-item reveal portfolio-item--s">
+            <figure class="portfolio-item reveal portfolio-item--s" data-projeto="residencia-cp">
                 <button class="portfolio-open" type="button" aria-label="Ampliar foto do projeto"><span class="portfolio-photo"><img src="Public/assets/projetos/residencia-cp/cozinha.webp" width="1440" height="810" alt="Cozinha da Residência CP, com mesa redonda de madeira e abertura para a área externa" loading="lazy" decoding="async"><span class="portfolio-overlay">A cozinha que guiou o projeto da casa.</span></span></button>
                 <figcaption class="stamp"><h3>Residência CP, cozinha</h3><dl><div><dt>Tipo</dt><dd>Arquitetura</dd></div><div><dt>Local</dt><dd>Sorocaba, SP</dd></div><div><dt>Área</dt><dd></dd></div><div><dt>Ano</dt><dd>2024</dd></div></dl></figcaption>
-                <div class="portfolio-details" hidden><p>A cozinha integrada à área externa foi o ambiente mais sonhado pelos clientes e guiou muitas outras decisões do projeto.</p><p>Aberta para a luz natural, ela é o coração da casa e o lugar dos encontros do dia a dia.</p></div>
             </figure>
-            <figure class="portfolio-item reveal portfolio-item--s">
+            <figure class="portfolio-item reveal portfolio-item--s" data-projeto="estande-alux">
                 <button class="portfolio-open" type="button" aria-label="Ampliar foto do projeto"><span class="portfolio-photo"><img src="Public/assets/projetos/estande-alux/balcao.webp" width="900" height="506" alt="Balcão do estande Alux, com painel ripado de madeira e luminárias pendentes" loading="lazy" decoding="async"><span class="portfolio-overlay">Balcão de atendimento em madeira ripada.</span></span></button>
                 <figcaption class="stamp"><h3>Estande Alux, balcão</h3><dl><div><dt>Tipo</dt><dd>Estande</dd></div><div><dt>Local</dt><dd>São Paulo, SP</dd></div><div><dt>Área</dt><dd></dd></div><div><dt>Ano</dt><dd>2024</dd></div></dl></figcaption>
-                <div class="portfolio-details" hidden><p>Estande da Alux, de perfis de alumínio e acessórios, para a Feira Internacional da Indústria de Esquadrias (FESQUA).</p><p>O balcão em madeira ripada e a iluminação pendente criam um ponto de encontro dentro da estrutura metálica.</p></div>
             </figure>
-            <figure class="portfolio-item reveal portfolio-item--w">
+            <figure class="portfolio-item reveal portfolio-item--w" data-projeto="estande-alux">
                 <button class="portfolio-open" type="button" aria-label="Ampliar foto do projeto"><span class="portfolio-photo"><img src="Public/assets/projetos/estande-alux/frente.webp" width="900" height="506" alt="Fachada do estande Alux na FESQUA, com estrutura metálica preta, vidro e painéis da marca" loading="lazy" decoding="async"><span class="portfolio-overlay">Fachadas abertas para atrair quem passa na feira.</span></span></button>
                 <figcaption class="stamp"><h3>Estande Alux, fachada</h3><dl><div><dt>Tipo</dt><dd>Estande</dd></div><div><dt>Local</dt><dd>São Paulo, SP</dd></div><div><dt>Área</dt><dd></dd></div><div><dt>Ano</dt><dd>2024</dd></div></dl></figcaption>
-                <div class="portfolio-details" hidden><p>Por ser um estande, o projeto explorou as fachadas para que o espaço se tornasse atraente para quem circula pela feira.</p><p>Os próprios perfis de alumínio da marca estruturam os ambientes, com áreas abertas para atendimento e conversa.</p></div>
             </figure>
-            <figure class="portfolio-item reveal portfolio-item--p">
+            <figure class="portfolio-item reveal portfolio-item--p" data-projeto="estande-alux">
                 <button class="portfolio-open" type="button" aria-label="Ampliar foto do projeto"><span class="portfolio-photo"><img src="Public/assets/projetos/estande-alux/sala.webp" width="900" height="506" alt="Sala de reunião envidraçada do estande Alux, com parede azul e logotipo da marca" loading="lazy" decoding="async" style="object-position: 20% center"><span class="portfolio-overlay">Sala de reunião envidraçada, com a cor da marca.</span></span></button>
                 <figcaption class="stamp"><h3>Estande Alux, sala de reunião</h3><dl><div><dt>Tipo</dt><dd>Estande</dd></div><div><dt>Local</dt><dd>São Paulo, SP</dd></div><div><dt>Área</dt><dd></dd></div><div><dt>Ano</dt><dd>2024</dd></div></dl></figcaption>
-                <div class="portfolio-details" hidden><p>Uma sala envidraçada reserva espaço para conversas com clientes sem fechar o estande.</p><p>O azul da marca e o logotipo iluminado reforçam a identidade da Alux.</p></div>
             </figure>
+        </div>
+        <!-- Galeria: o projeto inteiro. Cada bloco tem o nome, o texto e todas as fotos do projeto;
+             a galeria mostra o bloco do projeto da foto clicada. Para trocar fotos, edite as <img> aqui. -->
+        <!-- data-area: valores FICTÍCIOS (06/12/2026), só para o layout. Trocar pelos reais ou apagar o atributo (a linha some). -->
+        <div class="portfolio-projects" hidden>
+            <div data-projeto="residencia-cp" data-nome="Residência CP" data-tipo="Arquitetura" data-local="Sorocaba, SP" data-ano="2024" data-area="240 m²">
+                <div class="projeto-texto"><p>A cozinha integrada à área externa foi o ambiente mais sonhado pelos clientes e guiou muitas outras decisões do projeto.</p><p>A área externa funciona como área gourmet: o pergolado, o deque e a piscina formam um único espaço de convívio, aberto para a luz natural.</p></div>
+                <ul><li><img src="Public/assets/projetos/residencia-cp/fachada-1440.webp" alt="Fachada da Residência CP, casa térrea com jardim" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/residencia-cp/area-externa.webp" alt="Área externa da Residência CP, com piscina, deque e pergolado ligado à cozinha" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/residencia-cp/cozinha.webp" alt="Cozinha da Residência CP, com mesa redonda de madeira e abertura para a área externa" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/residencia-cp/cozinha-mesa-1440.webp" alt="Cozinha integrada da Residência CP, com mesa de jantar" loading="lazy" decoding="async"></li></ul>
+            </div>
+            <div data-projeto="salao-jm" data-nome="Salão JM" data-tipo="Interiores" data-local="São Paulo, SP" data-ano="2024" data-area="95 m²">
+                <div class="projeto-texto"><p>Proposta para um salão de beleza em Pinheiros que une materiais naturais, linhas curvas e iluminação acolhedora, para criar um ambiente sofisticado e convidativo.</p><p>A recepção em elementos curvos, com textura de mármore, dá a primeira impressão do salão. Na espera, a cortina equilibra a privacidade com a curiosidade de quem passa pela rua.</p></div>
+                <ul><li><img src="Public/assets/projetos/salao-jm/espelhos-1440.webp" alt="Salão JM, com espelhos redondos iluminados, cadeiras pretas e pergolado de madeira" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/salao-jm/recepcao-curva.webp" alt="Recepção do Salão JM, com balcão curvo em textura de mármore e nicho iluminado com plantas" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/salao-jm/recepcao.webp" alt="Espera do Salão JM, com poltrona clara, tapete redondo e painel com retrato" loading="lazy" decoding="async"></li></ul>
+            </div>
+            <div data-projeto="estande-alux" data-nome="Estande Alux" data-tipo="Estande" data-local="São Paulo, SP" data-ano="2024" data-area="60 m²">
+                <div class="projeto-texto"><p>Estande da Alux, de perfis de alumínio e acessórios, para a Feira Internacional da Indústria de Esquadrias (FESQUA).</p><p>As fachadas abertas atraem quem circula pela feira. Os próprios perfis da marca estruturam os ambientes, com balcão em madeira ripada e uma sala envidraçada para conversas com clientes.</p></div>
+                <ul><li><img src="Public/assets/projetos/estande-alux/perspectiva-1440.webp" alt="Estande Alux na FESQUA, com estrutura metálica preta e balcão de madeira ripada" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/estande-alux/vista-1440.webp" alt="Vista do estande Alux, com estrutura metálica e painéis da marca" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/estande-alux/frente.webp" alt="Fachada do estande Alux, com estrutura metálica preta, vidro e painéis da marca" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/estande-alux/balcao.webp" alt="Balcão do estande Alux, com painel ripado de madeira e luminárias pendentes" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/estande-alux/sala.webp" alt="Sala de reunião envidraçada do estande Alux, com parede azul e logotipo da marca" loading="lazy" decoding="async"></li><li><img src="Public/assets/projetos/estande-alux/prancha-900.webp" alt="Prancha de apresentação do estande Alux" loading="lazy" decoding="async"></li></ul>
+            </div>
         </div>
         <p class="portfolio-cta">Tem um projeto parecido em mente? <a class="cta-link" href="#Connect">Conte para a gente</a></p>
     </section>
@@ -338,28 +348,28 @@
     <div class="marquee-container" aria-hidden="true">
         <div class="marquee-content-wrapper right">
             <div class="marquee-text-wrapper">
-                <img class="marquee-logo" src="Public/assets/marcas/casa-bruma.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/atelier-ocre.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/moinho.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/terral.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/lume-cafe.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/pedra-e-fio.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/vila-salvia.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/no-textil.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/brasa.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/arco-moveis.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/casa-bruma.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/atelier-ocre.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/moinho.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/terral.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/lume-cafe.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/pedra-e-fio.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/vila-salvia.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/no-textil.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/brasa.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/arco-moveis.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
             </div>
             <div class="false-div">
-                <img class="marquee-logo" src="Public/assets/marcas/casa-bruma.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/atelier-ocre.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/moinho.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/terral.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/lume-cafe.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/pedra-e-fio.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/vila-salvia.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/no-textil.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/brasa.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/arco-moveis.svg?v=20261206c" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/casa-bruma.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/atelier-ocre.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/moinho.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/terral.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/lume-cafe.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/pedra-e-fio.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/vila-salvia.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/no-textil.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/brasa.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/arco-moveis.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -511,39 +521,42 @@
 </div>
 </main>
 
-    <dialog id="gallery" class="gallery" aria-label="Galeria de projetos">
-        <!-- Controles na linguagem de prancha: células retas, fio de 1px, ícones de traço fino -->
-        <button class="gallery-close" type="button" aria-label="Fechar galeria">
-            <span>Fechar</span>
+    <dialog id="gallery" class="gallery" aria-label="Projeto">
+        <button class="gallery-close" type="button" aria-label="Fechar">
             <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13"/></svg>
         </button>
-        <div class="gallery-body">
-            <figure class="gallery-figure"><img class="gallery-img" alt=""></figure>
-            <div class="gallery-info">
-                <h3 class="gallery-title"></h3>
-                <div class="gallery-meta stamp"></div>
-                <div class="gallery-text"></div>
-                <div class="gallery-controls">
-                    <button class="gallery-nav gallery-prev" type="button" aria-label="Projeto anterior">
-                        <svg aria-hidden="true" viewBox="0 0 24 16"><path d="M23 8H2M8 2L2 8l6 6"/></svg>
-                        <span>Anterior</span>
-                    </button>
-                    <button class="gallery-nav gallery-next" type="button" aria-label="Próximo projeto">
-                        <span>Próximo</span>
-                        <svg aria-hidden="true" viewBox="0 0 24 16"><path d="M1 8h21M16 2l6 6-6 6"/></svg>
-                    </button>
+        <!-- pop-gallery: o retângulo do projeto. Fotos em carrossel à esquerda (bolinhas embaixo,
+             setas discretas sobre a foto) e, à direita, a história e a ficha técnica (gallery.js preenche). -->
+        <div class="pop-gallery">
+            <div class="pop-photos" aria-roledescription="carrossel" aria-label="Fotos do projeto">
+                <div class="pop-track"></div>
+                <button class="pop-arrow pop-prev" type="button" aria-label="Foto anterior">
+                    <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>
+                </button>
+                <button class="pop-arrow pop-next" type="button" aria-label="Próxima foto">
+                    <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg>
+                </button>
+                <div class="pop-dots" role="group" aria-label="Escolher foto"></div>
+            </div>
+            <div class="pop-info">
+                <h3 class="pop-title"></h3>
+                <div class="pop-story"></div>
+                <dl class="pop-sheet"></dl>
+                <div class="pop-projects">
+                    <button class="pop-project pop-project-prev" type="button">Projeto anterior</button>
+                    <button class="pop-project pop-project-next" type="button">Próximo projeto</button>
                 </div>
             </div>
         </div>
     </dialog>
 
-    <script src="Public/scripts/mouse.js?v=20261206c"></script>
-    <script src="Public/scripts/header.js?v=20261206c"></script>
-    <script src="Public/scripts/hero.js?v=20261206c"></script>
-    <script src="Public/scripts/forms_validation.js?v=20261206c"></script>
-    <script src="Public/scripts/team.js?v=20261206c"></script>
-    <script src="Public/scripts/gallery.js?v=20261206c"></script>
-    <script src="Public/scripts/process.js?v=20261206c"></script>
-    <script src="Public/scripts/reveal.js?v=20261206c"></script>
+    <script src="Public/scripts/mouse.js?v=20261206e"></script>
+    <script src="Public/scripts/header.js?v=20261206e"></script>
+    <script src="Public/scripts/hero.js?v=20261206e"></script>
+    <script src="Public/scripts/forms_validation.js?v=20261206e"></script>
+    <script src="Public/scripts/team.js?v=20261206e"></script>
+    <script src="Public/scripts/gallery.js?v=20261206e"></script>
+    <script src="Public/scripts/process.js?v=20261206e"></script>
+    <script src="Public/scripts/reveal.js?v=20261206e"></script>
 </body>
 </html>

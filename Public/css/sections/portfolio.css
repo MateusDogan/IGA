@@ -232,7 +232,9 @@
   .portfolio-item:hover figcaption h3 { color: var(--new-terracota); }
 }
 
-/* Galeria: vidro fosco translúcido, foto à esquerda e texto completo à direita */
+/* ---------- Galeria: pop-gallery ----------
+   Como nos apps de fotos (Instagram, Pinterest): a página fica escura e desfocada atrás,
+   e o projeto abre num cartão. Fotos em carrossel à esquerda, história e ficha à direita. */
 .gallery {
   max-width: none;
   max-height: none;
@@ -241,137 +243,187 @@
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgba(242, 232, 220, 0.55);
-  -webkit-backdrop-filter: blur(26px) saturate(1.15);
-  backdrop-filter: blur(26px) saturate(1.15);
+  background: transparent;
   color: var(--grafite);
 }
-.gallery::backdrop { background: rgba(31, 27, 24, 0.25); }
+.gallery::backdrop {
+  background: rgba(20, 17, 15, 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+}
 .gallery[open] {
   display: grid;
-  align-items: center;
-  padding: clamp(4rem, 7vw, 5rem) clamp(1rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  place-items: center;
+  padding: clamp(3.5rem, 6vw, 4.5rem) clamp(0.75rem, 4vw, 4rem) clamp(1rem, 3vw, 2rem);
   box-sizing: border-box;
 }
-.gallery-body {
+/* entrada: o cartão cresce um pouco e aparece */
+.gallery[open] .pop-gallery { animation: pop-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes pop-in { from { opacity: 0; transform: scale(0.97); } }
+
+.pop-gallery {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: center;
-  max-width: 1200px;
-  margin: 0 auto;
-  min-width: 0;
+  grid-template-columns: minmax(0, 1.75fr) minmax(19rem, 1fr);
+  width: min(100%, 1180px);
+  height: min(100%, 720px);
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--linho);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
 }
-.gallery-figure { margin: 0; min-width: 0; }
-.gallery-img {
-  display: block;
-  width: 100%;
-  max-height: 78vh;
-  max-height: 78svh;
-  object-fit: contain;
-  object-position: left center;
-  border-radius: 0.3em;
-}
-.gallery-info { min-width: 0; }
-.gallery-title { margin: 0; font: 400 clamp(1.6rem, 3vw, 2.4rem)/1.1 'Libre Caslon Display', serif; }
-/* Carimbo na galeria: o mesmo quadro, em grafite sobre o vidro creme */
-.gallery-meta {
-  --stamp-line: rgba(43, 38, 34, 0.3);
-  --stamp-bg: var(--linho);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1px;
-  margin: 1rem 0 1.5rem;
-  border: 1px solid var(--stamp-line);
-  background: var(--stamp-line);
-}
-.gallery-meta::after {
-  content: attr(data-sheet);
+
+/* Fotos: trilho com encaixe (arrastar no celular), fundo escuro para fotos de qualquer formato */
+.pop-photos { position: relative; min-width: 0; min-height: 0; background: var(--night); }
+.pop-track {
   display: flex;
-  align-items: center;
-  padding: 0 0.75rem;
-  background: var(--stamp-bg);
-  font: 400 0.75rem/1 'Jost', sans-serif;
-  letter-spacing: 0.06em;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
-.gallery-meta dl { grid-column: 1; }
-.gallery-text { padding-top: 0.25rem; }
-.gallery-text p { margin: 0 0 0.9rem; max-width: 46ch; font: 400 clamp(1rem, 1.3vw, 1.15rem)/1.65 'Jost', sans-serif; }
-/* Controles: células retas com fio de 1px, como o carimbo e o botão Contato.
-   Em repouso, creme; no hover, grafite (como o botão de envio). Ícones de traço fino em SVG. */
-.gallery {
-  --ctl-line: rgba(43, 38, 34, 0.3);
+.pop-track::-webkit-scrollbar { display: none; }
+.pop-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: center; display: grid; place-items: center; }
+.pop-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Setas discretas sobre a foto: círculo branco translúcido, aparecem mais ao passar o mouse */
+.pop-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--grafite);
+  cursor: pointer;
+  transform: translateY(-50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0.7;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
 }
-.gallery-controls {
+.pop-prev { left: 0.85rem; }
+.pop-next { right: 0.85rem; }
+.pop-arrow svg { width: 0.9rem; height: 0.9rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.pop-photos:hover .pop-arrow, .pop-arrow:focus-visible { opacity: 1; }
+.pop-arrow:hover { background: #fff; }
+.pop-arrow:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Bolinhas: brancas, a atual cheia e um pouco maior */
+.pop-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.9rem;
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.2rem 0.35rem;
+  border-radius: 999px;
+  background: rgba(20, 17, 15, 0.28);
+  transform: translateX(-50%);
+}
+.pop-dot {
+  display: grid;
+  place-items: center;
+  width: 1.1rem;                /* área de clique maior que a bolinha */
+  height: 1.1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pop-dot::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.5;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.pop-dot[aria-current="true"]::before { opacity: 1; transform: scale(1.3); }
+.pop-dot:hover::before { opacity: 0.85; }
+.pop-dot:focus-visible { outline: 2px solid #fff; outline-offset: 0; border-radius: 50%; }
+.gallery.is-single .pop-arrow, .gallery.is-single .pop-dots { display: none; }
+
+/* Texto: história e ficha técnica, rolam sozinhos se forem longos */
+.pop-info {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.pop-title { margin: 0 0 1.25rem; font: 400 clamp(1.8rem, 2.6vw, 2.4rem)/1.05 'Libre Caslon Display', serif; }
+.pop-story p { margin: 0 0 0.9rem; max-width: 46ch; font: 300 1.02rem/1.65 'Jost', sans-serif; }
+/* Ficha técnica: carimbo de prancha, duas colunas */
+.pop-sheet {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
-  margin-top: 1.75rem; /* mesma largura do carimbo: as bordas se alinham como numa prancha */
-  border: 1px solid var(--ctl-line);
-  background: var(--ctl-line);
+  margin: 0.75rem 0 0;
+  border: 1px solid rgba(43, 38, 34, 0.3);
+  background: rgba(43, 38, 34, 0.3);
 }
-.gallery-nav, .gallery-close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  height: 3rem;
-  padding: 0 1.1rem;
+.pop-sheet div { padding: 0.5rem 0.75rem; background: var(--linho); }
+.pop-sheet dt { font: 400 0.72rem/1.3 'Jost', sans-serif; opacity: 0.7; }
+.pop-sheet dd { margin: 0; font: 400 0.95rem/1.35 'Jost', sans-serif; }
+/* Outros projetos: discretos, no pé do texto */
+.pop-projects { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.75rem; }
+.pop-project {
+  padding: 0.35rem 0;
   border: 0;
-  border-radius: 0;
-  background: var(--linho);
+  background: none;
   color: var(--grafite);
-  font: 400 0.8rem/1 'Julius Sans One', sans-serif;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font: 400 0.9rem/1.3 'Jost', sans-serif;
+  text-decoration: underline;
+  text-decoration-color: rgba(43, 38, 34, 0.35);
+  text-underline-offset: 0.3em;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
-.gallery-nav svg, .gallery-close svg {
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
-  stroke-linecap: square;
-  vector-effect: non-scaling-stroke;
-  transition: transform 0.25s ease;
-}
-.gallery-nav svg { width: 1.5rem; height: 1rem; }
-.gallery-close svg { width: 0.8rem; height: 0.8rem; }
-.gallery-nav:hover, .gallery-close:hover,
-.gallery-nav:focus-visible, .gallery-close:focus-visible { background: var(--grafite); color: var(--linho); }
-.gallery-nav:focus-visible, .gallery-close:focus-visible { outline: 2px solid var(--new-terracota); outline-offset: 2px; }
-/* a seta anda um pouco na direção do clique */
-.gallery-prev:hover svg { transform: translateX(-3px); }
-.gallery-next:hover svg { transform: translateX(3px); }
-.gallery-close:hover svg { transform: rotate(90deg); }
+.pop-project:hover { color: var(--new-terracota); text-decoration-color: currentColor; }
+
+/* Fechar: X branco no canto da tela, como nos apps de fotos */
 .gallery-close {
-  position: absolute;
-  top: clamp(0.75rem, 2vw, 1.5rem);
-  right: clamp(0.75rem, 2vw, 1.5rem);
+  position: fixed;
+  top: clamp(0.6rem, 1.5vw, 1.1rem);
+  right: clamp(0.6rem, 1.5vw, 1.1rem);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid var(--ctl-line);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
+.gallery-close svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+.gallery-close:hover { background: rgba(255, 255, 255, 0.14); }
+.gallery-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
-  .gallery-nav svg, .gallery-close svg { transition: none; }
+  .gallery[open] .pop-gallery { animation: none; }
+  .pop-arrow, .pop-dot::before { transition: none; }
 }
-@media (max-width: 800px) {
-  /* espaço para a barra fixa de controles embaixo */
-  .gallery[open] { align-items: start; overflow-y: auto; padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
-  .gallery-body { grid-template-columns: 1fr; gap: 1.25rem; }
-  .gallery-img { max-height: 45svh; object-position: center; }
-  /* fechar fica visível mesmo rolando o texto */
-  .gallery-close { position: fixed; z-index: 1; }
-  /* anterior / próximo sempre ao alcance do polegar */
-  .gallery-controls {
-    position: fixed;
-    left: 0.75rem;
-    right: 0.75rem;
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
-    z-index: 1;
-    max-width: none;
-    margin: 0;
-  }
+
+/* Celular e tablet em pé: foto em cima (formato da foto), texto embaixo rolando junto */
+@media (max-width: 860px) {
+  .gallery[open] { padding: 3.5rem 0.75rem 0.75rem; align-items: start; }
+  .pop-gallery { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+  .pop-photos { aspect-ratio: 16 / 10; }
+  .pop-arrow { opacity: 0.85; }
+  .pop-info { padding: 1.25rem 1.25rem 1rem; }
+}
+/* Celular: sem setas (arrasta com o dedo ou toca nas bolinhas) */
+@media (max-width: 560px) and (hover: none) {
+  .pop-arrow { display: none; }
 }
 
 /* Celular: o título "Projetos" basta; a frase de apoio sai */
