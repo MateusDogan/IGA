@@ -1,3 +1,9 @@
 # arquivos do sistema
 .DS_Store
 Thumbs.db
+
+# auditoria (scripts/qa)
+node_modules/
+scripts/qa/relatorios/
+scripts/qa/relatorio.txt
+scripts/qa/assunto.txt

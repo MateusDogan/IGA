@@ -118,7 +118,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
         toggle.addEventListener('click', () => setMenu(!root.classList.contains('menu-open')));
-        nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false, false); });
+        // qualquer link da barra fecha o menu, inclusive Contato e o logo, que ficam fora da lista
+        header.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false, false); });
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && root.classList.contains('menu-open')) setMenu(false);
         });

@@ -1,0 +1,35 @@
+# Toda segunda às 8h (Brasília), ou pelo botão "Run workflow": confere se o site está no ar,
+# roda Lighthouse, validação de HTML e links no site publicado e envia o relatório por e-mail.
+name: Relatório do site
+
+on:
+  schedule:
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: scripts/qa
+      - run: node scripts/qa/relatorio.js
+      - name: Resumo na página da execução
+        run: |
+          { echo '```'; cat scripts/qa/relatorio.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Enviar por e-mail
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python3 scripts/qa/enviar.py
