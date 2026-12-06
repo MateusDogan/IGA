@@ -7,14 +7,15 @@
  * e armadilhas contra robôs. A planilha nunca é devolvida para quem chama.
  *
  * Propriedades do script (Configurações do projeto → Propriedades do script):
- *   EMAIL_ESCRITORIO   e-mail que recebe o aviso de cada contato, o alerta e o resumo semanal
+ *   EMAIL_ESCRITORIO   quem recebe o aviso de cada contato, o alerta e o resumo semanal;
+ *                      aceita mais de um endereço, separados por vírgula
  *   FORMULARIO_ABERTO  "false" fecha o formulário na hora (opcional)
  *   CONFIRMACAO        "false" para de mandar o e-mail de confirmação a quem enviou (opcional)
  * Criadas pelo próprio script: ULTIMO_PROTOCOLO (número do último protocolo) e
  * SEGREDO (assina o link de confirmação; não apague).
  *
  * Títulos da linha 1, em qualquer ordem (o script acha cada coluna pelo título):
- *   data | nome | email | celular | cidade | mensagem | protocolo | tipo | status | confirmado
+ *   data | nome | email | celular | cidade | mensagem | protocolo | tipo | status | confirmado | aviso
  * Para reordenar, arraste as colunas inteiras na planilha; não renomeie os títulos.
  * Colunas extras da equipe (ex.: "observações") podem ficar em qualquer lugar.
  *
@@ -49,7 +50,7 @@ var TEMPO_MINIMO_MS = 3000;
 var ALERTA_RECUSAS_HORA = 15;   // recusas numa hora que disparam o alerta (no máximo um a cada 6 h)
 
 // Planilha
-var TITULOS = ['data', 'nome', 'email', 'celular', 'cidade', 'mensagem', 'protocolo', 'tipo', 'status', 'confirmado'];
+var TITULOS = ['data', 'nome', 'email', 'celular', 'cidade', 'mensagem', 'protocolo', 'tipo', 'status', 'confirmado', 'aviso'];
 var STATUS = ['Novo', 'Em contato', 'Proposta', 'Fechado'];
 var PROTOCOLO_FORMATO = /^IGA-\d{4,}$/;
 
@@ -65,6 +66,7 @@ function doPost(e) {
   if (props.getProperty('FORMULARIO_ABERTO') === 'false') return responder({ ok: false, erro: 'fechado' });
 
   var p = (e && e.parameter) || {};
+  if (p.confirmar && p.acao === 'cancelar') return cancelar(p); // botão da página de cancelamento
   // Robô: campo isca preenchido ou envio rápido demais. Responde "ok" sem gravar,
   // para não ensinar o robô a contornar (mas conta para o alerta).
   if (p.website || !(Number(p.t) >= TEMPO_MINIMO_MS)) return recusar(props, { ok: true });
@@ -80,24 +82,65 @@ function doPost(e) {
   var gravado = gravarContato(props, dados, corrige, querConfirmacao);
   if (!gravado) return responder({ ok: false, erro: 'ocupado' });
 
-  avisarEscritorio(props.getProperty('EMAIL_ESCRITORIO'), dados, gravado.protocolo, corrige);
+  if (!avisarEscritorio(props.getProperty('EMAIL_ESCRITORIO'), dados, gravado.protocolo, corrige)) marcar(gravado.linha, 'aviso', 'falhou');
   var copia = querConfirmacao && enviarConfirmacao(props, dados, gravado.protocolo, corrige);
-  if (querConfirmacao && !copia) marcarConfirmado(gravado.linha, 'sem e-mail');
+  if (querConfirmacao && !copia) marcar(gravado.linha, 'confirmado', 'sem e-mail');
   return responder({ ok: true, protocolo: gravado.protocolo, copia: copia });
 }
 
-// Link do e-mail de confirmação: ?confirmar=IGA-0001&t=assinatura
+// Links do e-mail. "?confirmar=IGA-0001&t=assinatura" confirma e mostra o aviso. Com "&acao=cancelar",
+// só mostra um botão: cancelar exige o clique, para filtros que visitam links não cancelarem nada.
 function doGet(e) {
   var p = (e && e.parameter) || {};
+  if (p.acao !== 'cancelar') return confirmar(p);
+  var protocolo = protocoloAssinado(p);
+  if (!protocolo) return paginaConfirmacao('Link inválido', 'Abra o link exatamente como ele veio no e-mail.');
+  return paginaConfirmacao('Cancelar mensagem', 'Cancelar a mensagem ' + protocolo + '? A equipe não vai responder.',
+    { confirmar: protocolo, t: String(p.t), acao: 'cancelar' });
+}
+
+function cancelada(contato) { return String(contato.confirmado).indexOf('cancelado') === 0; }
+
+// O site abre o formulário já marcado como correção deste protocolo
+function linkCorrigir(protocolo) { return SITE_URL + '?corrigir=' + protocolo + '#Connect'; }
+
+function naoEncontrada(protocolo) {
+  return paginaConfirmacao('Mensagem não encontrada', 'Não achamos a mensagem ' + protocolo + '. Escreva para nós pelo site.');
+}
+
+// Protocolo do link, só se a assinatura conferir
+function protocoloAssinado(p) {
   var protocolo = PROTOCOLO_FORMATO.test(String(p.confirmar || '')) ? String(p.confirmar) : '';
-  if (!protocolo) return paginaConfirmacao('Link incompleto', 'Abra o link exatamente como ele veio no e-mail.');
-  if (String(p.t || '') !== assinatura(protocolo)) {
-    return paginaConfirmacao('Link inválido', 'Este link não confere. Abra o link exatamente como ele veio no e-mail.');
-  }
+  return protocolo && String(p.t || '') === assinatura(protocolo) ? protocolo : '';
+}
+
+function confirmar(p) {
+  var protocolo = protocoloAssinado(p);
+  if (!protocolo) return paginaConfirmacao('Link inválido', 'Abra o link exatamente como ele veio no e-mail.');
   var linha = linhaDoProtocolo(protocolo);
-  if (!linha) return paginaConfirmacao('Mensagem não encontrada', 'Não achamos a mensagem ' + protocolo + '. Escreva para nós pelo site.');
-  marcarConfirmado(linha, 'confirmado em ' + agora('dd/MM/yyyy HH:mm'), true);
-  return paginaConfirmacao('E-mail confirmado', 'Obrigado. Sua mensagem ' + protocolo + ' está com a equipe da IGA e respondemos em até dois dias úteis.');
+  if (!linha) return naoEncontrada(protocolo);
+  if (cancelada(lerContato(linha))) return paginaConfirmacao('Mensagem cancelada', 'A mensagem ' + protocolo + ' foi cancelada.');
+  marcar(linha, 'confirmado', 'confirmado em ' + agora('dd/MM/yyyy HH:mm'), true);
+  return paginaConfirmacao('E-mail confirmado', 'Obrigado. O time da IGA vai entrar em contato em até dois dias úteis.');
+}
+
+// "Não fui eu" ou "cancelar": marca a linha (não apaga) e avisa o escritório
+function cancelar(p) {
+  var protocolo = protocoloAssinado(p);
+  if (!protocolo) return paginaConfirmacao('Link inválido', 'Abra o link exatamente como ele veio no e-mail.');
+  var linha = linhaDoProtocolo(protocolo);
+  if (!linha) return naoEncontrada(protocolo);
+  if (!cancelada(lerContato(linha))) {
+    marcar(linha, 'confirmado', 'cancelado em ' + agora('dd/MM/yyyy HH:mm'));
+    var destino = PropertiesService.getScriptProperties().getProperty('EMAIL_ESCRITORIO');
+    try {
+      if (destino) MailApp.sendEmail({ to: destino, name: 'Site IGA', subject: 'Mensagem cancelada ' + protocolo,
+        body: 'Quem recebeu a confirmação cancelou a mensagem ' + protocolo + ' (pode ter sido e-mail digitado errado). Não responda esse contato por e-mail.' });
+    } catch (err) {
+      console.error('Aviso de cancelamento falhou: ' + err); // a linha já está marcada
+    }
+  }
+  return paginaConfirmacao('Mensagem cancelada', 'Pronto. A equipe foi avisada para não responder a mensagem ' + protocolo + '.');
 }
 
 // ==================== Dados e validação ====================
@@ -235,7 +278,8 @@ function gravarContato(props, dados, corrige, querConfirmacao) {
       protocolo: protocolo,
       tipo: dados.tipo,
       status: STATUS[0],
-      confirmado: querConfirmacao ? 'não confirmado' : '-'
+      confirmado: querConfirmacao ? 'não confirmado' : '-',
+      aviso: ''
     };
     var linha = [];
     for (var i = 0; i < col._total; i++) linha.push('');
@@ -255,19 +299,27 @@ function linhaDoProtocolo(protocolo) {
   return celula ? celula.getRow() : 0;
 }
 
-// Escreve na coluna "confirmado". Com manterConfirmacao, não sobrescreve uma confirmação anterior.
-function marcarConfirmado(linha, valor, manterConfirmacao) {
+// Dados da linha usados pelos links do e-mail
+function lerContato(linha) {
   var planilha = aba();
-  var celula = planilha.getRange(linha, colunas(planilha).confirmado);
+  var col = colunas(planilha);
+  var r = planilha.getRange(linha, 1, 1, col._total).getValues()[0];
+  return { confirmado: r[col.confirmado - 1] };
+}
+
+// Escreve numa coluna da linha. Com manterConfirmacao, não sobrescreve uma confirmação anterior.
+function marcar(linha, titulo, valor, manterConfirmacao) {
+  var planilha = aba();
+  var celula = planilha.getRange(linha, colunas(planilha)[titulo]);
   if (manterConfirmacao && String(celula.getValue()).indexOf('confirmado em') === 0) return;
   celula.setValue(valor);
 }
 
 // ==================== E-mails ====================
 
-// Aviso de cada contato ao escritório; "Responder" vai para quem escreveu
+// Aviso de cada contato ao escritório; "Responder" vai para quem escreveu. Devolve true se saiu.
 function avisarEscritorio(destino, d, protocolo, corrige) {
-  if (!destino) return;
+  if (!destino) return false;
   try {
     MailApp.sendEmail({
       to: destino,
@@ -290,8 +342,10 @@ function avisarEscritorio(destino, d, protocolo, corrige) {
         'Responda este e-mail para falar direto com ' + d.nome + '.'
       ].join('\n')
     });
+    return true;
   } catch (err) {
     console.error('Aviso por e-mail falhou: ' + err); // a linha já está na planilha
+    return false;
   }
 }
 
@@ -314,16 +368,20 @@ function alertarEscritorio(destino, total) {
   });
 }
 
-// Confirmação para quem enviou: protocolo, resumo, prazo e o link que preenche a coluna
-// "confirmado". Ninguém é bloqueado por não clicar: a mensagem já está na planilha.
-// Devolve true se o e-mail saiu.
+// Confirmação para quem enviou: protocolo, frente, mensagem, prazo e os links de confirmar, mudar
+// e cancelar. O endereço pode ser de outra pessoa: nome, celular e cidade não vão, e links da
+// mensagem são retirados, para o formulário não servir para espalhar endereços. Devolve true se saiu.
+function semLinks(v) {
+  return String(v).replace(/(https?:\/\/|www\.)\S+|\b[\w-]+(\.[\w-]+)*\.(com|net|org|br|io|me|ly|xyz|info|link|top)\b\S*/gi, '[link removido]');
+}
+
 function enviarConfirmacao(props, d, protocolo, corrige) {
   try {
     if (MailApp.getRemainingDailyQuota() <= COTA_RESERVA) return false;
     var link = ScriptApp.getService().getUrl() + '?confirmar=' + protocolo + '&t=' + assinatura(protocolo);
     var titulo = corrige ? 'Recebemos sua correção.' : 'Recebemos sua mensagem.';
-    var resumo = [['Frente', d.tipo], ['Nome', d.nome], ['E-mail', d.email], ['Celular', d.celular],
-      ['Cidade', d.cidade], ['Mensagem', d.mensagem]].filter(function (x) { return x[1]; });
+    var resumo = [['Frente', d.tipo]]; // lista fechada (TIPOS)
+    var mensagem = semLinks(d.mensagem);
     var envio = {
       to: d.email,
       name: 'IGA Arquitetura',
@@ -331,14 +389,16 @@ function enviarConfirmacao(props, d, protocolo, corrige) {
       body: [
         titulo, '',
         'Seu protocolo é ' + protocolo + ' e respondemos em até dois dias úteis.', '',
-        'Confirme seu e-mail: ' + link, '',
-        resumo.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n'), '',
-        'Se não foi você que escreveu, ignore este e-mail.'
+        'Sua mensagem:', mensagem, '',
+        'Confirmar seu e-mail: ' + link, '',
+        'Mudar algo: ' + linkCorrigir(protocolo),
+        'Não foi você, ou quer cancelar: ' + link + '&acao=cancelar', '',
+        resumo.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n')
       ].join('\n'),
-      htmlBody: htmlConfirmacao(titulo, d.nome.split(' ')[0], protocolo, link, resumo)
+      htmlBody: htmlConfirmacao(titulo, protocolo, link, resumo, mensagem)
     };
     var escritorio = props.getProperty('EMAIL_ESCRITORIO');
-    if (escritorio) envio.replyTo = escritorio;
+    if (escritorio) envio.replyTo = escritorio.split(',')[0].trim(); // respostas vão para o primeiro endereço
     MailApp.sendEmail(envio);
     return true;
   } catch (err) {
@@ -347,24 +407,51 @@ function enviarConfirmacao(props, d, protocolo, corrige) {
   }
 }
 
-// Versão HTML da confirmação, nas cores da marca (estilos inline: clientes de e-mail ignoram <style>)
-function htmlConfirmacao(titulo, primeiroNome, protocolo, link, resumo) {
-  var linhas = resumo.map(function (x) {
-    return '<tr><td style="padding:8px 12px 8px 0;border-top:1px solid #D9A58A;color:#8F3F24;vertical-align:top;width:90px">' +
-      x[0] + '</td><td style="padding:8px 0;border-top:1px solid #D9A58A;white-space:pre-wrap">' + html_(x[1]) + '</td></tr>';
-  }).join('');
-  return '<div style="background:#F2E8DC;padding:32px 16px;font-family:Helvetica,Arial,sans-serif;color:#2B2622">' +
-    '<div style="max-width:560px;margin:0 auto;background:#F7F2EC;border:1px solid #D9A58A;padding:32px">' +
-    '<p style="margin:0 0 24px;font-size:22px;letter-spacing:2px">iga<span style="color:#B5583A">.</span></p>' +
-    '<h1 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:400;font-size:26px">' + titulo + '</h1>' +
-    '<p style="margin:0 0 20px;font-size:15px;line-height:1.5">Olá, ' + html_(primeiroNome) +
-    '. Seu protocolo é <strong>' + protocolo + '</strong> e respondemos em até dois dias úteis.</p>' +
-    '<p style="margin:0 0 28px"><a href="' + link + '" style="display:inline-block;background:#2B2622;color:#F7F2EC;' +
-    'text-decoration:none;padding:12px 20px;font-size:14px;letter-spacing:1px">Confirmar meu e-mail</a></p>' +
-    '<table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5">' + linhas + '</table>' +
-    '<p style="margin:28px 0 0;font-size:12px;line-height:1.5;color:#6B7A3F">Se não foi você que escreveu, ignore este e-mail. ' +
-    'Para falar com a gente, responda esta mensagem ou acesse <a href="' + SITE_URL + '" style="color:#6B7A3F">o site da IGA</a>.</p>' +
-    '</div></div>';
+// Versão HTML da confirmação, na linguagem do site: faixa grafite, fio terracota e carimbo de
+// prancha. Tabelas e estilos inline, porque clientes de e-mail ignoram <style> e grid.
+function htmlConfirmacao(titulo, protocolo, link, resumo, mensagem) {
+  var SERIF = "font-family:'Libre Caslon Display',Georgia,'Times New Roman',serif;font-weight:400;";
+  var SANS = "font-family:Jost,'Century Gothic',Helvetica,Arial,sans-serif;";
+  var tabela = function (estilo, extra) { // um só atributo style: o segundo seria ignorado
+    return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;' +
+      estilo + '"' + (extra || '') + '>';
+  };
+  var celula = function (rotulo, valor, borda) {
+    return '<td width="50%" valign="top" style="padding:12px 16px;' + borda + '">' +
+      '<div style="' + SANS + 'font-size:11px;color:#8F3F24">' + rotulo + '</div>' +
+      '<div style="' + SANS + 'font-size:15px;color:#2B2622;padding-top:2px">' + valor + '</div></td>';
+  };
+  var carimbo = tabela('border:1px solid #2B2622') + '<tr>' +
+    celula('Protocolo', protocolo, 'border-right:1px solid #2B2622') +
+    celula(resumo[0][0], html_(resumo[0][1]), '') + '</tr><tr>' +
+    celula('Resposta', 'Até dois dias úteis', 'border-top:1px solid #2B2622;border-right:1px solid #2B2622') +
+    celula('Recebida em', agora('dd/MM/yyyy'), 'border-top:1px solid #2B2622') + '</tr></table>';
+  return tabela('', ' bgcolor="#EAE0D3"') + '<tr><td align="center" style="padding:32px 12px">' +
+    tabela('max-width:560px', ' bgcolor="#F7F2EC"') +
+    '<tr><td bgcolor="#2B2622" style="padding:28px 32px;' + SANS + 'color:#F2E8DC">' +
+    '<span style="font-size:34px;letter-spacing:6px;font-weight:300">iga</span><span style="font-size:34px;color:#D9A58A">.</span>' +
+    '<div style="font-size:12px;color:#D9CBB8;padding-top:4px">Arquitetura, interiores e design gráfico</div></td></tr>' +
+    '<tr><td bgcolor="#944226" height="4" style="font-size:0;line-height:0">&nbsp;</td></tr>' +
+    '<tr><td style="padding:36px 32px 8px">' +
+    '<h1 style="margin:0 0 14px;' + SERIF + 'font-size:30px;line-height:1.15;color:#2B2622">' + titulo + '</h1>' +
+    '<p style="margin:0 0 28px;' + SANS + 'font-size:15px;line-height:1.6;color:#2B2622">Olá. Obrigado por escrever para a IGA. ' +
+    'Sua mensagem já está com a equipe; guarde o protocolo abaixo.</p>' + carimbo +
+    '<p style="margin:24px 0 8px;' + SANS + 'font-size:11px;color:#8F3F24">Sua mensagem</p>' +
+    '<div style="border-left:2px solid #944226;padding:2px 0 2px 16px;white-space:pre-wrap;word-break:break-word;' + SANS +
+    'font-size:15px;line-height:1.6;color:#2B2622">' + html_(mensagem) + '</div></td></tr>' +
+    '<tr><td style="padding:24px 32px 36px">' +
+    '<p style="margin:0 0 14px;' + SANS + 'font-size:14px;line-height:1.5;color:#2B2622">Confirme que este e-mail é seu:</p>' +
+    '<a href="' + link + '" style="display:inline-block;background:#944226;color:#F7F2EC;text-decoration:none;' +
+    'padding:14px 26px;' + SANS + 'font-size:15px">Confirmar meu e-mail</a>' +
+    '<p style="margin:20px 0 0;' + SANS + 'font-size:14px;line-height:2;color:#2B2622">' +
+    '<a href="' + linkCorrigir(protocolo) + '" style="color:#8F3F24">Quero mudar algo na mensagem</a><br>' +
+    '<a href="' + link + '&amp;acao=cancelar" style="color:#8F3F24">Não fui eu, ou quero cancelar</a></p></td></tr>' +
+    '<tr><td style="padding:20px 32px 28px;border-top:1px solid #D9CBB8;' + SANS + 'font-size:12px;line-height:1.6;color:#5C554D">' +
+    'IGA Arquitetura, Campinas, SP<br>' +
+    '<a href="' + SITE_URL + '" style="color:#8F3F24">Site</a> &nbsp;·&nbsp; ' +
+    '<a href="https://www.instagram.com/iga.arquitetura/" style="color:#8F3F24">Instagram</a><br>' +
+    'Se não foi você que escreveu, use "Não fui eu" para avisar a equipe.</td></tr>' +
+    '</table></td></tr></table>';
 }
 
 // Assinatura do link (HMAC com um segredo guardado nas propriedades): ninguém confirma
@@ -380,8 +467,16 @@ function assinatura(protocolo) {
   return bytes.slice(0, 12).map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join('');
 }
 
-// Página que abre ao clicar no link de confirmação
-function paginaConfirmacao(titulo, mensagem) {
+// Página dos links do e-mail. Com "campos", mostra o botão de cancelar (POST).
+function paginaConfirmacao(titulo, mensagem, campos) {
+  var botao = 'display:inline-block;background:#F2E8DC;color:#2B2622;border:0;cursor:pointer;' +
+    'text-decoration:none;padding:12px 20px;font-size:14px';
+  var acao = '<a href="' + SITE_URL + '" target="_top" style="' + botao + '">Ir para o site</a>';
+  if (campos) {
+    acao = '<form method="post" action="' + ScriptApp.getService().getUrl() + '" target="_top">' +
+      Object.keys(campos).map(function (k) { return '<input type="hidden" name="' + k + '" value="' + html_(campos[k]) + '">'; }).join('') +
+      '<button type="submit" style="' + botao + '">Sim, cancelar</button></form>';
+  }
   var html = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1"><title>' + html_(titulo) + ' | IGA Arquitetura</title></head>' +
     '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#1F1B18;color:#F2E8DC;' +
@@ -390,8 +485,7 @@ function paginaConfirmacao(titulo, mensagem) {
     '<p style="margin:0 0 24px;font-size:24px;letter-spacing:2px">iga<span style="color:#B5583A">.</span></p>' +
     '<h1 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:400;font-size:30px">' + html_(titulo) + '</h1>' +
     '<p style="margin:0 0 28px;line-height:1.5">' + html_(mensagem) + '</p>' +
-    '<a href="' + SITE_URL + '" target="_top" style="display:inline-block;background:#F2E8DC;color:#2B2622;' +
-    'text-decoration:none;padding:12px 20px;font-size:14px">Ir para o site</a></main></body></html>';
+    acao + '</main></body></html>';
   return HtmlService.createHtmlOutput(html).setTitle(titulo + ' | IGA Arquitetura');
 }
 
@@ -433,12 +527,14 @@ function resumoSemanal() {
 
   var linhas = planilha.getDataRange().getValues().slice(1).filter(function (r) { return valor(r, 'data'); });
   var semana = linhas.filter(function (r) { return idade(r) <= 7 * dia; });
-  var parados = linhas.filter(function (r) { return status(r) === STATUS[0] && idade(r) > 2 * dia; });
+  var parados = linhas.filter(function (r) { return status(r) === STATUS[0] && idade(r) > 2 * dia && String(valor(r, 'confirmado')).indexOf('cancelado') !== 0; });
   var porFrente = contar(TIPOS, semana, function (r) { return String(valor(r, 'tipo') || '').split(', '); });
   var porStatus = contar(STATUS, linhas, function (r) { return [status(r)]; });
   var listar = function (nomes, contagem) {
     return nomes.map(function (n) { return '  ' + n + ': ' + contagem[n]; }).join('\n');
   };
+
+  var semAviso = semana.filter(function (r) { return valor(r, 'aviso') === 'falhou'; });
 
   var corpo = [
     'Resumo do formulário do site, ' + agora('dd/MM/yyyy') + '.',
@@ -456,6 +552,10 @@ function resumoSemanal() {
         }).join('\n')
       : 'Nenhum contato parado como "Novo".',
     '',
+    semAviso.length
+      ? 'ATENÇÃO: o aviso por e-mail falhou nestes contatos da semana: ' +
+        semAviso.map(function (r) { return valor(r, 'protocolo'); }).join(', ') + '.\n'
+      : '',
     'Para mudar a situação de um contato, use a lista da coluna "status" na planilha.'
   ].join('\n');
   MailApp.sendEmail({ to: destino, name: 'Site IGA', subject: 'Resumo semanal do formulário: ' + semana.length + ' contatos', body: corpo });

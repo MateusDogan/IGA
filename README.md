@@ -61,6 +61,7 @@ O site não tem gerenciador de pacotes (sem npm, sem bundler). Só o CSS é gera
 - `.github/workflows/`: verificação a cada envio e relatório semanal.
 - `LICENSE` e `TRADEMARKS.md`: direitos e marcas.
 - `PENDENCIAS.md`: o que falta.
+- `design/`: assinaturas e modelos de e-mail (ver `design/README.md`).
 - `docs/`: passo a passo do formulário no Google Sheets, o script do Apps Script.
 
 ### Como trocar o conteúdo

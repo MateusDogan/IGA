@@ -8,7 +8,7 @@ O site envia o formulário para um Apps Script do Google. O script confere os da
 2. Compartilhe a planilha só com as pessoas do escritório. Nunca use "qualquer pessoa com o link".
 3. Menu **Extensões → Apps Script**, apague o conteúdo e cole `docs/apps-script.gs`.
 4. Em **Configurações do projeto (engrenagem) → Propriedades do script**, adicione (as outras, `ULTIMO_PROTOCOLO` e `SEGREDO`, o script cria sozinho; não apague):
-   - `EMAIL_ESCRITORIO`: o e-mail que recebe o aviso de cada contato, o alerta de envios recusados e o resumo semanal.
+   - `EMAIL_ESCRITORIO`: quem recebe o aviso de cada contato, o alerta de envios recusados e o resumo semanal. Pode ser mais de um endereço, separados por vírgula; as respostas de quem recebeu a confirmação vão para o primeiro.
    - `FORMULARIO_ABERTO`: `true`. Troque para `false` para fechar o formulário na hora, sem mexer no site.
    - `CONFIRMACAO` (opcional): `false` para de mandar o e-mail de confirmação a quem escreveu.
 5. No editor, escolha a função **configurar** na barra de cima e clique em **Executar**. Ela escreve os títulos que faltarem na linha 1, cria a lista de status e o resumo de segunda-feira às 8h.
@@ -33,11 +33,15 @@ A URL continua a mesma. Sem uma nova versão, o site continua falando com o cód
 3. Publique uma **Nova versão** (passo 3 acima).
 4. Teste como em "Testar", abaixo.
 
+### Atualização de 06/12/2026 (confirmação e aviso)
+
+Cole o código novo, rode **configurar** uma vez (cria a coluna `aviso`) e publique uma **Nova versão**.
+
 ## Colunas
 
 O script acha cada coluna pelo **título da linha 1**, não pela posição. Para mudar a ordem, arraste a coluna inteira (clique na letra da coluna e arraste) para onde quiser. Pode também acrescentar colunas da equipe, como "observações", em qualquer lugar. Só não renomeie nem apague estes títulos (maiúsculas e espaços não importam):
 
-`data`, `nome`, `email`, `celular`, `cidade`, `mensagem`, `protocolo`, `tipo`, `status`, `confirmado`
+`data`, `nome`, `email`, `celular`, `cidade`, `mensagem`, `protocolo`, `tipo`, `status`, `confirmado`, `aviso`
 
 Se algum faltar, o script o recria no fim da linha 1 no próximo envio (ou ao rodar **configurar**). Uma ordem prática para o dia a dia: `data | protocolo | status | confirmado | tipo | nome | email | celular | cidade | mensagem`.
 
@@ -47,17 +51,18 @@ Se algum faltar, o script o recria no fim da linha 1 no próximo envio (ou ao ro
 | `tipo` | Frente marcada no formulário, por exemplo "Arquitetura, Interiores" |
 | `status` | Novo, Em contato, Proposta ou Fechado. Entra como "Novo"; a equipe muda pela lista da célula |
 | `confirmado` | "não confirmado" até a pessoa clicar no link do e-mail; depois, "confirmado em dd/mm/aaaa hh:mm". "sem e-mail" quando a confirmação não saiu (cota do dia) e "-" com `CONFIRMACAO` em `false` |
+| `aviso` | Vazio quando o e-mail ao escritório saiu; "falhou" quando não saiu (o resumo semanal destaca) |
 
 Ninguém é bloqueado por não confirmar: a mensagem já está na planilha. A coluna só ajuda a saber se o e-mail digitado é de verdade.
 
 ## E-mails que o script manda
 
 - **Aviso de cada contato**, para o escritório. "Responder" vai direto para quem escreveu.
-- **Confirmação**, para quem escreveu: protocolo, prazo de resposta, resumo da mensagem e o botão "Confirmar meu e-mail". O botão preenche a coluna `confirmado`. O link é assinado, então trocar o número do protocolo no endereço não confirma a mensagem de outra pessoa.
+- **Confirmação**, para quem escreveu: protocolo, frente, a mensagem (sem links; nome, celular e cidade não vão) e três opções. "Confirmar meu e-mail" preenche a coluna `confirmado` e mostra que o time vai entrar em contato. "Quero mudar algo" volta ao formulário como correção. "Não fui eu, ou quero cancelar" pede um clique e marca `confirmado` como "cancelado em…", avisando o escritório. A linha não é apagada. O link é assinado, então trocar o número do protocolo no endereço não confirma a mensagem de outra pessoa.
 - **Alerta**, para o escritório, quando o formulário recusa 15 envios ou mais numa hora (sinal de robô). No máximo um a cada 6 horas.
 - **Resumo semanal**, toda segunda por volta das 8h: contatos dos últimos 7 dias por frente, a situação de todos os contatos e quem está como "Novo" há mais de dois dias.
 
-**Cota:** uma conta Gmail manda cerca de 100 e-mails automáticos por dia; o Google Workspace, cerca de 1.500. Cada contato usa 2 (aviso e confirmação). Quando sobram 10 ou menos, o script pula a confirmação e mantém o aviso ao escritório.
+**Cota:** uma conta Gmail manda cerca de 100 e-mails automáticos por dia; o Google Workspace, cerca de 1.500. Cada destinatário conta: com dois endereços no aviso, cada contato usa 3. Quando sobram 10 ou menos, o script pula a confirmação e mantém o aviso ao escritório.
 
 ## Testar
 

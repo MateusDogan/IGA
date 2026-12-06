@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // copia: o script mandou a confirmação para o e-mail de quem enviou
         done.querySelector('.form-done-text').textContent =
             (protocolo ? `Seu protocolo é ${protocolo}. ` : '') + 'Respondemos em até dois dias úteis.'
-            + (copia ? ` Enviamos uma cópia para ${v.email}; confirme o endereço pelo link do e-mail.` : '');
+            + (copia ? ` Enviamos o protocolo para ${v.email}; confirme o endereço pelo link do e-mail. Não chegou? Confira o endereço abaixo e use "Editar mensagem".` : '');
         const summary = done.querySelector('.form-done-summary');
         summary.replaceChildren();
         [['Tipo', v.tipo], ['Nome', v.name], ['E-mail', v.email], ['Celular', v.phone], ['Cidade', v.city], ['Mensagem', v.message]]
@@ -292,6 +292,14 @@ document.addEventListener('DOMContentLoaded', () => {
         done.hidden = true;
         form.hidden = false;
         updateCounter();
+    }
+
+    // "Quero mudar algo" no e-mail de confirmação: o envio vai como correção daquele protocolo
+    const fromEmail = new URLSearchParams(location.search).get('corrigir') || '';
+    if (/^IGA-\d{4,}$/.test(fromEmail)) {
+        correcting = fromEmail;
+        submitButton.textContent = LABEL_CORRECTION;
+        setStatus(`Corrigindo a mensagem ${fromEmail}. Escreva como ela deve ficar e envie.`);
     }
 
     if (done) {
