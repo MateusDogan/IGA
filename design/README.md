@@ -5,6 +5,8 @@ Gerados por `node design/gerar.js`. Não edite os HTML à mão: mude o `gerar.js
 | Arquivo | Para que serve |
 | --- | --- |
 | `assinatura-isabel.html`, `assinatura-gustavo.html`, `assinatura-gabriela.html` | Assinatura de cada pessoa |
+| `assinatura-mateus.html` | Assinatura de TI |
+| `email-aviso.html` | Prévia do aviso que a equipe recebe |
 | `email-modelo.html` | Moldura para e-mails escritos pela equipe |
 | `email-confirmacao.html` | Prévia do e-mail automático do formulário |
 

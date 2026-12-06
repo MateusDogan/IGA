@@ -278,39 +278,48 @@
 
 /* ---------- Confirmação, no lugar dos campos ---------- */
 .form-done {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: 1.75rem 2.5rem;
   padding: 1.5em 2em 2em;
   color: var(--white);
 }
+.form-done-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
 #form[hidden],
 .form-done[hidden] { display: none; }
 .form-done h3 {
   margin: 0;
   font-family: 'Libre Caslon Display', serif;
   font-weight: 400;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  line-height: 1.1;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.05;
   outline: none;                       /* recebe o foco só para ser anunciado */
 }
-.form-done-text { margin: 0; max-width: 34rem; font: 300 1.05rem/1.6 'Jost', sans-serif; }
-/* Resumo do que foi enviado: rótulo pequeno, valor ao lado */
+.form-done-text { margin: 0; max-width: 28rem; font: 300 1.2rem/1.55 'Jost', sans-serif; }
+/* Resumo em carimbo de prancha: células com fio fino */
 .form-done-summary {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.4rem 1.25rem;
-  width: 100%;
-  max-width: 40rem;
-  margin: 0.5rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(247, 242, 236, 0.3);
-  font: 300 0.95rem/1.5 'Jost', sans-serif;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border: 1px solid rgba(247, 242, 236, 0.45);
+  border-width: 1px 0 0 1px;
+  font: 300 1.05rem/1.45 'Jost', sans-serif;
 }
-.form-done-summary dt { font-weight: 500; opacity: 0.75; }
-.form-done-summary dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.form-done-summary dd:last-child { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.form-done-summary > div { min-width: 0; padding: 0.65rem 0.85rem; border: 1px solid rgba(247, 242, 236, 0.45); border-width: 0 1px 1px 0; }
+/* e-mail e mensagem usam a linha toda; também o último de uma linha incompleta */
+.form-done-summary > div:last-child, .form-done-summary > div:nth-child(4) { grid-column: 1 / -1; }
+.form-done-summary > div:nth-child(3):nth-last-child(3), .form-done-summary > div:nth-child(5):nth-last-child(2) { grid-column: 1 / -1; }
+.form-done-summary dt { font-size: 0.8rem; font-weight: 500; opacity: 0.8; }
+.form-done-summary dd { margin: 0; overflow-wrap: anywhere; }
+.form-done-summary > div:last-child dd { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+/* Próximos passos: o traço de "Do traço à entrega" */
+.form-done-steps { grid-column: 1 / -1; display: flex; margin: 0; padding: 0; list-style: none; }
+.form-done-steps li { position: relative; flex: 1; display: flex; flex-direction: column; gap: 0.15rem; padding: 1rem 0.75rem 0 0; border-top: 1px solid rgba(247, 242, 236, 0.6); font: 300 0.9rem/1.35 'Jost', sans-serif; }
+.form-done-steps li[hidden] { display: none; }
+.form-done-steps li::before { content: ''; position: absolute; top: -6px; left: 0; width: 9px; height: 9px; border: 1px solid var(--white); border-radius: 50%; background: var(--oliva); }
+.form-done-steps li.is-done::before { border-color: var(--argila); background: var(--argila); }
+.form-done-steps strong { font-size: 1.05rem; font-weight: 500; }
 .form-done-actions { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; margin-top: 0.5rem; }
 .form-done-edit,
 .form-done-again {
@@ -327,10 +336,6 @@
 .form-done-again:hover { color: var(--argila); }
 @media (max-width: 999px) {
   .form-done { padding: 1.25rem; }
-}
-@media (max-width: 560px) {
-  .form-done-summary { grid-template-columns: 1fr; gap: 0; }
-  .form-done-summary dd { margin-bottom: 0.5rem; }
 }
 
 /* ---------- Responsivo ---------- */

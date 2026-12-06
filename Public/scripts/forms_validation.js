@@ -265,19 +265,20 @@ document.addEventListener('DOMContentLoaded', () => {
     function showDone(v, protocolo, copia) {
         if (!done) { form.reset(); setStatus('Mensagem enviada. Respondemos em até dois dias úteis.'); return; }
         // copia: o script mandou a confirmação para o e-mail de quem enviou
-        done.querySelector('.form-done-text').textContent =
-            (protocolo ? `Seu protocolo é ${protocolo}. ` : '') + 'Respondemos em até dois dias úteis.'
-            + (copia ? ` Enviamos o protocolo para ${v.email}; confirme o endereço pelo link do e-mail. Não chegou? Confira o endereço abaixo e use "Editar mensagem".` : '');
-        const summary = done.querySelector('.form-done-summary');
-        summary.replaceChildren();
-        [['Tipo', v.tipo], ['Nome', v.name], ['E-mail', v.email], ['Celular', v.phone], ['Cidade', v.city], ['Mensagem', v.message]]
-            .filter(([, value]) => value)
-            .forEach(([term, value]) => {
-                summary.append(
-                    Object.assign(document.createElement('dt'), { textContent: term }),
-                    Object.assign(document.createElement('dd'), { textContent: value }),
-                );
-            });
+        done.querySelector('.form-done-text').textContent = 'Respondemos em até dois dias úteis.'
+            + (copia ? ' Não chegou o e-mail? Confira o endereço e use "Editar mensagem".' : '');
+        done.querySelector('.form-done-step-email').hidden = !copia;
+        // carimbo: uma célula por dado
+        const cells = [['Protocolo', protocolo], ['Frente', v.tipo], ['Nome', v.name], [copia ? 'Confirmação enviada para' : 'E-mail', v.email],
+            ['Celular', v.phone], ['Cidade', v.city], ['Sua mensagem', v.message]].filter(([, value]) => value);
+        done.querySelector('.form-done-summary').replaceChildren(...cells.map(([term, value]) => {
+            const cell = document.createElement('div');
+            cell.append(
+                Object.assign(document.createElement('dt'), { textContent: term }),
+                Object.assign(document.createElement('dd'), { textContent: value }),
+            );
+            return cell;
+        }));
         // Os campos ficam preenchidos (escondidos) para o "Editar mensagem"
         lastProtocol = protocolo || '';
         correcting = '';

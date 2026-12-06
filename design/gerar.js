@@ -23,6 +23,7 @@ ${comLogo ? `<td valign="middle" style="padding:4px 18px 4px 0;border-right:2px 
 </td></tr></table>`;
 
 const EQUIPE = [
+  ['mateus', 'Mateus Dogan', 'TI'],
   ['isabel', 'Isabel Recamon de Melo', 'Arquiteta e urbanista'],
   ['gustavo', 'Gustavo Henrique', 'Arquiteto e urbanista'],
   ['gabriela', 'Gabriela Muheim', 'Arquiteta e urbanista'],
@@ -48,4 +49,7 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'docs', 'apps-script.
 gravar('email-confirmacao.html', 'Prévia: confirmação do formulário',
   gs.htmlConfirmacao('Recebemos sua mensagem.', 'IGA-0001', '#', [['Frente', 'Interiores']],
     'Quero reformar a sala e a cozinha do meu apartamento, com mais luz e armários.'));
+gravar('email-aviso.html', 'Prévia: aviso interno de novo contato', gs.htmlAviso({
+  nome: 'Ana Souza', email: 'ana@exemplo.com.br', celular: '', cidade: 'Campinas', tipo: 'Interiores',
+  mensagem: 'Quero reformar a sala e a cozinha do meu apartamento.' }, 'IGA-0001', ''));
 console.log('E-mails gerados em design/.');

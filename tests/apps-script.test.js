@@ -79,3 +79,10 @@ test('o aviso ao escritório informa se saiu', () => {
   const falha = carregar({ MailApp: { sendEmail() { throw new Error('cota'); } } });
   assert.strictEqual(falha.gs.avisarEscritorio('a@b.test', dados, 'IGA-0007', ''), false);
 });
+
+test('o aviso interno em HTML escapa o que foi digitado e é assinado', () => {
+  const { gs } = carregar();
+  const html = gs.htmlAviso({ ...dados, nome: '<img src=x>', mensagem: '<script>x</script>' }, 'IGA-0007', '');
+  assert.ok(!html.includes('<img') && !html.includes('<script'));
+  assert.match(html, /Mateus Dogan/);
+});

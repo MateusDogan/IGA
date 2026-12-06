@@ -340,13 +340,43 @@ function avisarEscritorio(destino, d, protocolo, corrige) {
         d.mensagem,
         '',
         'Responda este e-mail para falar direto com ' + d.nome + '.'
-      ].join('\n')
+      ].join('\n'),
+      htmlBody: htmlAviso(d, protocolo, corrige)
     });
     return true;
   } catch (err) {
     console.error('Aviso por e-mail falhou: ' + err); // a linha já está na planilha
     return false;
   }
+}
+
+// Aviso interno no mesmo visual do e-mail do cliente. Todo texto digitado passa por html_.
+function htmlAviso(d, protocolo, corrige) {
+  var SANS = "font-family:Jost,'Century Gothic',Helvetica,Arial,sans-serif;";
+  var tabela = function (estilo, extra) {
+    return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;' +
+      estilo + '"' + (extra || '') + '>';
+  };
+  var linhas = [['Nome', d.nome], ['Frente', d.tipo], ['E-mail', d.email], ['Celular', d.celular || '-'], ['Cidade', d.cidade || '-']]
+    .map(function (x) {
+      return '<tr><td width="90" valign="top" style="padding:8px 12px;border:1px solid #2B2622;' + SANS + 'font-size:12px;color:#8F3F24">' + x[0] +
+        '</td><td style="padding:8px 12px;border:1px solid #2B2622;word-break:break-word;' + SANS + 'font-size:15px;color:#2B2622">' + html_(x[1]) + '</td></tr>';
+    }).join('');
+  return tabela('', ' bgcolor="#EAE0D3"') + '<tr><td align="center" style="padding:32px 12px">' +
+    tabela('max-width:560px', ' bgcolor="#F7F2EC"') +
+    '<tr><td bgcolor="#2B2622" style="padding:22px 32px;' + SANS + 'color:#F2E8DC;font-size:30px;letter-spacing:6px;font-weight:300">iga<span style="color:#D9A58A">.</span></td></tr>' +
+    '<tr><td bgcolor="#944226" height="4" style="font-size:0;line-height:0">&nbsp;</td></tr>' +
+    '<tr><td style="padding:30px 32px">' +
+    '<h1 style="margin:0 0 18px;font-family:Georgia,serif;font-weight:400;font-size:26px;color:#2B2622">' +
+    (corrige ? 'Correção de ' + html_(corrige) + ' (' + protocolo + ')' : 'Novo contato ' + protocolo) + '</h1>' +
+    tabela('') + linhas + '</table>' +
+    '<div style="margin:22px 0;border-left:2px solid #944226;padding-left:16px;white-space:pre-wrap;word-break:break-word;' + SANS +
+    'font-size:15px;line-height:1.6;color:#2B2622">' + html_(d.mensagem) + '</div>' +
+    '<a href="mailto:' + html_(encodeURIComponent(d.email).replace('%40', '@')) + '?subject=' + encodeURIComponent('IGA Arquitetura: sua mensagem ' + protocolo) +
+    '" style="display:inline-block;background:#944226;color:#F7F2EC;text-decoration:none;padding:13px 24px;' + SANS + 'font-size:15px">Responder</a></td></tr>' +
+    '<tr><td style="padding:18px 32px 26px;border-top:1px solid #D9CBB8;' + SANS + 'font-size:13px;line-height:1.6;color:#2B2622">' +
+    '<strong style="font-weight:500">Mateus Dogan</strong><br><span style="color:#5C554D">TI, IGA Arquitetura</span></td></tr>' +
+    '</table></td></tr></table>';
 }
 
 function alertarEscritorio(destino, total) {
