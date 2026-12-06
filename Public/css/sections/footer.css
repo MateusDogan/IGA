@@ -48,7 +48,7 @@
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--linho); /* títulos das colunas em creme sobre a oliva (argila tinha contraste baixo) */
+  color: var(--white); /* títulos das colunas em creme claro sobre a oliva (linho ficava em 4,4:1) */
 }
 .footer-col ul { list-style: none; padding: 0; }
 .footer-col ul li { margin-bottom: 0.1rem; }

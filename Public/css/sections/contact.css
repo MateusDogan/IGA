@@ -98,7 +98,7 @@
   font-weight: 300;
   font-size: clamp(1rem, 1.2vw, 1.1rem);
   line-height: 1.6;
-  color: rgba(247, 242, 236, 0.88);
+  color: var(--white);
 }
 
 /* Duas colunas: campos à esquerda, mensagem à direita com a mesma altura */

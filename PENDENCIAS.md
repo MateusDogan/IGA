@@ -46,7 +46,7 @@ Incluídas em 05/12/2026. Vêm da leitura do repositório, sem auditoria de dese
 **Qualidade técnica**
 
 - [ ] **Validador de HTML completo** (opcional): a verificação de 05/12/2026 é um script próprio, sem dependências. Um validador como o `html-validate` pega mais casos, mas precisa ser calibrado antes de entrar no GitHub Actions.
-- [ ] **Auditoria de acessibilidade e desempenho**: Lighthouse e WCAG, com atenção ao cursor, ao carrossel, à faixa em movimento e ao contraste sobre o verde.
+- [ ] **Texto de exemplo dos campos** (opcional): auditoria de 06/12/2026 feita e corrigida (área principal, link de pular, pausa da faixa, contraste do Processo, verde oliva escurecido para #627139 e títulos do rodapé). Sobrou o texto de exemplo dentro dos campos do formulário, em 2,96:1. Para chegar a 4,5:1 ele ficaria igual ao texto digitado, então foi mantido: o rótulo acima de cada campo já diz o que preencher. O carrossel do hero continua sem pausa, por decisão do projeto. Desempenho: 684 KB na primeira visita, sem mudança de layout.
 
 **Conteúdo**
 

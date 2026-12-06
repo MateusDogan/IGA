@@ -6,7 +6,7 @@
 #Process {
   --proc-bg: var(--terracota);
   --proc-fg: var(--linho);
-  --proc-soft: rgba(242, 232, 220, 0.78);   /* texto de apoio */
+  --proc-soft: rgba(242, 232, 220, 0.86);   /* texto de apoio */
   --proc-line: rgba(242, 232, 220, 0.5);    /* traço e contorno das abas */
   --proc-accent: var(--argila);             /* números das etapas */
   --proc-dot: var(--linho);                 /* ponto final do traço */

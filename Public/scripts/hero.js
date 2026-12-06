@@ -1,6 +1,6 @@
-// Hero: com mais de uma foto em .hero-slides, troca a cada 8 s com fade lento
+// Hero: com mais de uma foto em .hero-slides, troca a cada 7 s com fade lento
 // e atualiza a legenda (data-name / data-meta). Com uma foto, não faz nada.
-// Clicar na foto vai para a próxima e reinicia a contagem de 8 s.
+// Clicar na foto vai para a próxima e reinicia a contagem de 7 s.
 // Pausa com a aba escondida e, com "reduzir movimento", não troca sozinha
 // (o clique continua funcionando, porque ele é ação da pessoa).
 document.addEventListener('DOMContentLoaded', () => {
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         timer = setInterval(() => {
             if (document.hidden) return;
             show((current + 1) % slides.length);
-        }, 8000);
+        }, 7000);
     }
 
     container.addEventListener('click', () => {
