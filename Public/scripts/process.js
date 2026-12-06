@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
             t.tabIndex = on ? 0 : -1;
             document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-active', on);
         });
+        const cta = document.querySelector('.process-cta');
+        if (cta) cta.dataset.tipo = tab.textContent.trim();
         if (focus) tab.focus();
     }
 

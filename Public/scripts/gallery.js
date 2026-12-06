@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const projects = [...document.querySelectorAll('.portfolio-projects > [data-projeto]')].map((el) => ({
         id: el.dataset.projeto,
         name: el.dataset.nome,
+        tipo: el.dataset.tipo,
         facts: FICHA.filter(([k]) => el.dataset[k]).map(([k, label]) => [label, el.dataset[k]]),
         story: el.querySelector('.projeto-texto').innerHTML,
         photos: [...el.querySelectorAll('img')].map((im) => ({ src: im.getAttribute('src'), alt: im.alt })),
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const story = dialog.querySelector('.pop-story');
     const sheet = dialog.querySelector('.pop-sheet');
     const closeBtn = dialog.querySelector('.gallery-close');
+    const cta = dialog.querySelector('.pop-cta');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let project = 0;
     let photo = 0;
@@ -51,6 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
         project = (index + projects.length) % projects.length;
         const p = projects[project];
         title.textContent = p.name;
+        cta.dataset.tipo = p.tipo || '';
+        cta.dataset.projeto = p.name;
         story.innerHTML = p.story;
         sheet.replaceChildren(...p.facts.map(([label, value]) => {
             const row = document.createElement('div');
@@ -113,6 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
     dialog.querySelector('.pop-project-prev').addEventListener('click', () => showProject(project - 1));
     dialog.querySelector('.pop-project-next').addEventListener('click', () => showProject(project + 1));
     closeBtn.addEventListener('click', () => dialog.close());
+    // vai ao formulário: o foco não volta para a foto
+    cta.addEventListener('click', () => { opener = null; dialog.close(); });
 
     // clique fora do cartão fecha
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });

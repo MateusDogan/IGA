@@ -61,8 +61,12 @@ function lighthouse(url, modo, n) {
   diz('\n## Links');
   try {
     const r = await new LinkChecker().check({ path: urls, timeout: 15000 });
-    const quebrados = r.links.filter((l) => l.state === 'BROKEN');
+    // redes sociais costumam recusar robôs (999, 403, 429): não é link quebrado, confira no navegador
+    const recusado = (l) => /(linkedin|instagram)\.com/.test(l.url) && [999, 403, 429].includes(l.status);
+    const falhas = r.links.filter((l) => l.state === 'BROKEN');
+    const quebrados = falhas.filter((l) => !recusado(l));
     diz(`${r.links.length} conferidos, ${quebrados.length} com falha`);
+    falhas.filter(recusado).forEach((l) => diz(`- recusou o robô (${l.status}), conferir à mão: ${l.url}`));
     quebrados.slice(0, 20).forEach((l) => diz(`- ${l.status || '?'} ${l.url}`));
   } catch (e) { diz(`- não foi possível conferir: ${e.message}`); }
 

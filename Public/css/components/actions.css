@@ -68,6 +68,14 @@
 .cta-link:hover { color: var(--terracota); }
 .cta-link:focus-visible { outline: 2px solid var(--new-terracota); outline-offset: 4px; }
 .service-body .cta-link { margin-top: 1.1rem; }
+/* Hero, Processo, Escritório e popup */
+.hero-cta { margin-top: 1rem; color: var(--linho); }
+.process-cta { align-self: flex-start; margin-top: 0.75rem; }
+.office-cta { align-self: flex-start; }
+.pop-cta { align-self: flex-start; margin-top: 1.5rem; }
+.hero-cta:hover, .process-cta:hover { color: var(--argila); }
+/* desktop: a chamada ocupa o respiro antes das etapas, sem aumentar a seção */
+@media (min-width: 1000px) { .process-cta { position: absolute; } }
 
 /* Fim de Projetos (fundo grafite): texto creme, hover em argila */
 .portfolio-cta {

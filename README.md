@@ -56,7 +56,12 @@ O site não tem gerenciador de pacotes (sem npm, sem bundler). Só o CSS é gera
   - `gallery.js`: galeria
   - `reveal.js`: revelação ao rolar
 - `Public/assets/`: imagens em WebP, separadas por `marca`, `projetos` e `equipe`, e as fontes em `fontes`.
-- `docs/`: passo a passo do formulário no Google Sheets, o script do Apps Script e a revisão de marca, conversão e SEO (`revisao-design-conversao-seo.md`).
+- `scripts/`: geração do CSS (`gerar-css.js`), versão (`nova-versao.js`), verificação (`verificar-site.js`) e auditoria com relatório (`qa/`).
+- `tests/`: regras do formulário.
+- `.github/workflows/`: verificação a cada envio e relatório semanal.
+- `LICENSE` e `TRADEMARKS.md`: direitos e marcas.
+- `PENDENCIAS.md`: o que falta.
+- `docs/`: passo a passo do formulário no Google Sheets, o script do Apps Script.
 
 ### Como trocar o conteúdo
 

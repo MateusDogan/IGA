@@ -28,6 +28,9 @@ const PAGINAS = [SITE, `${SITE}privacidade.html`];
       if (notas.some((n) => n < 90)) alertas.push(`nota abaixo de 90: ${linha}`);
       if (/[1-9]\d* com falha|não gerou relatório|não foi possível/.test(linha)) alertas.push(linha.replace(/^- /, ''));
     }
+    // o endereço que falhou vai junto nos avisos, no topo do e-mail
+    const links = auditoria.split('## Links')[1]?.split('\n## ')[0] || '';
+    alertas.push(...links.split('\n').filter((l) => /^- (\d+|\?) http/.test(l)).map((l) => `link com falha: ${l.slice(2)}`));
     const html = (auditoria.match(/### HTML\n- /g) || []).length;
     if (html) alertas.push(`erros de HTML em ${html} página(s)`);
   }

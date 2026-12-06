@@ -93,12 +93,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     tipos.forEach((el) => el.addEventListener('change', () => { if (tipoInvalid()) checkTipo(); }));
 
-    // "Começar um projeto de…" (Serviços): marca a frente do serviço; o link leva ao formulário
-    document.querySelectorAll('.cta-link[data-tipo]').forEach((link) => {
+    // Chamadas de contato: marcam a frente (data-tipo) e, vindas da galeria, citam o projeto
+    // (data-projeto) na mensagem, se ela estiver vazia. O link leva ao formulário.
+    document.querySelectorAll('.cta-link').forEach((link) => {
         link.addEventListener('click', () => {
             const el = tipos.find((t) => t.value === link.dataset.tipo);
             if (el) el.checked = true;
             if (tipoInvalid()) checkTipo();
+            const message = document.getElementById('f-message');
+            if (link.dataset.projeto && !message.value.trim()) {
+                message.value = `Gostei do projeto ${link.dataset.projeto} e quero algo parecido. `;
+                message.dispatchEvent(new Event('input', { bubbles: true }));
+            }
             saveDraft();
         });
     });
