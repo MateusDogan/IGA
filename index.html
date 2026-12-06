@@ -56,29 +56,15 @@
     <link rel="apple-touch-icon" href="Public/assets/marca/apple-touch-icon.png">
     
     <!-- Fontes: servidas pelo próprio site (Public/assets/fontes, regras em fonts.css).
-         As duas mais usadas na primeira tela carregam antes. -->
+         As três usadas na primeira tela carregam antes. -->
     <link rel="preload" href="Public/assets/fontes/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="Public/assets/fontes/libre-caslon-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="Public/assets/fontes/julius-sans-one-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- O "?v=" nos CSS e scripts força o navegador a baixar a versão nova depois de
          cada publicação. Ao publicar uma mudança, troque a data em todos (busca e troca). -->
-    <!-- Base: paleta, tipografia e reset -->
-    <link rel="stylesheet" href="Public/css/base/colors.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/base/fonts.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/base/style.css?v=20261206e">
-    <!-- Componentes usados em várias partes -->
-    <link rel="stylesheet" href="Public/css/components/navbar.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/components/mouse.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/components/marquee.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/components/scrollbar.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/components/actions.css?v=20261206e">
-    <!-- Seções, na ordem da página -->
-    <link rel="stylesheet" href="Public/css/sections/hero.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/sections/services.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/sections/portfolio.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/sections/process.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/sections/office.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/sections/contact.css?v=20261206e">
-    <link rel="stylesheet" href="Public/css/sections/footer.css?v=20261206e">
+    <!-- CSS: um arquivo só, gerado por scripts/gerar-css.js a partir de Public/css/{base,components,sections}.
+         Não edite o site.min.css à mão. -->
+    <link rel="stylesheet" href="Public/css/site.min.css?v=20261206z">
 
 </head>
 <body>
@@ -274,24 +260,24 @@
             </div>
         </div>
 
-        <ol class="process-steps is-active" id="steps-arq" role="tabpanel" aria-labelledby="tab-arq">
+        <div class="process-panel is-active" id="steps-arq" role="tabpanel" aria-labelledby="tab-arq"><ol class="process-steps">
             <li><h3>Briefing</h3><p>Uma conversa para entender o terreno ou o imóvel, a rotina de quem vai usar e o orçamento.</p></li>
             <li><h3>Estudo preliminar</h3><p>Primeiras plantas, volumes e referências, ajustados com você até o caminho ficar claro.</p></li>
             <li><h3>Projeto executivo</h3><p>O desenho completo para construir, compatibilizado com estrutura e instalações.</p></li>
             <li><h3>Acompanhamento executivo</h3><p>Visitas e suporte à obra para que o construído siga o projeto, até a entrega.</p></li>
-        </ol>
-        <ol class="process-steps" id="steps-int" role="tabpanel" aria-labelledby="tab-int">
+        </ol></div>
+        <div class="process-panel" id="steps-int" role="tabpanel" aria-labelledby="tab-int"><ol class="process-steps">
             <li><h3>Briefing</h3><p>Como você usa cada ambiente, o que fica, o que sai e quanto quer investir.</p></li>
             <li><h3>Conceito e layout</h3><p>Planta de layout, paleta de materiais e imagens do ambiente para aprovar antes de detalhar.</p></li>
             <li><h3>Detalhamento</h3><p>Marcenaria, iluminação, revestimentos e lista de compras, tudo especificado.</p></li>
             <li><h3>Execução e montagem</h3><p>Acompanhamento de fornecedores e da montagem, até o ambiente pronto para usar.</p></li>
-        </ol>
-        <ol class="process-steps" id="steps-graf" role="tabpanel" aria-labelledby="tab-graf">
+        </ol></div>
+        <div class="process-panel" id="steps-graf" role="tabpanel" aria-labelledby="tab-graf"><ol class="process-steps">
             <li><h3>Briefing</h3><p>O que a marca precisa dizer, para quem e onde ela vai aparecer.</p></li>
             <li><h3>Conceito</h3><p>Caminhos visuais com símbolo, tipografia e cores para escolher a direção.</p></li>
             <li><h3>Desenvolvimento</h3><p>A identidade completa: logotipo, paleta, tipografia e aplicações.</p></li>
             <li><h3>Entrega e aplicação</h3><p>Manual de marca, arquivos finais e acompanhamento da produção das peças.</p></li>
-        </ol>
+        </ol></div>
     </section>
 
     <section id="Office">
@@ -348,28 +334,28 @@
     <div class="marquee-container" aria-hidden="true">
         <div class="marquee-content-wrapper right">
             <div class="marquee-text-wrapper">
-                <img class="marquee-logo" src="Public/assets/marcas/casa-bruma.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/atelier-ocre.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/moinho.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/terral.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/lume-cafe.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/pedra-e-fio.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/vila-salvia.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/no-textil.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/brasa.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/arco-moveis.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/casa-bruma.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/atelier-ocre.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/moinho.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/terral.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/lume-cafe.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/pedra-e-fio.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/vila-salvia.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/no-textil.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/brasa.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/arco-moveis.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
             </div>
             <div class="false-div">
-                <img class="marquee-logo" src="Public/assets/marcas/casa-bruma.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/atelier-ocre.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/moinho.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/terral.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/lume-cafe.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/pedra-e-fio.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/vila-salvia.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/no-textil.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/brasa.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
-                <img class="marquee-logo" src="Public/assets/marcas/arco-moveis.svg?v=20261206e" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/casa-bruma.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/atelier-ocre.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/moinho.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/terral.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/lume-cafe.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/pedra-e-fio.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/vila-salvia.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/no-textil.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/brasa.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
+                <img class="marquee-logo" src="Public/assets/marcas/arco-moveis.svg?v=20261206z" width="200" height="60" alt="" loading="lazy" decoding="async">
             </div>
         </div>
     </div>
@@ -482,7 +468,7 @@
             <div class="footer-col">
                 <h3>Planta</h3>
                 <ul>
-                    <li><a class="hover-underline-animation left" href="#Hero-Page">Início</a></li>
+                    <li><a class="hover-underline-animation left" href="#Hero-Page">Entrada</a></li>
                     <li><a class="hover-underline-animation left" href="#Projects">Projetos</a></li>
                     <li><a class="hover-underline-animation left" href="#Process">Processo</a></li>
                     <li><a class="hover-underline-animation left" href="#Office">Escritório</a></li>
@@ -499,10 +485,18 @@
              <div class="footer-col">
                 <h3>Contato</h3>
                 <ul>
-                    <li><a class="hover-underline-animation left" href="mailto:iga@e-mail.com"><svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"/></svg> iga@e-mail.com</a></li>
-                    <li><a class="hover-underline-animation left" href="tel:+5501298765432"><svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em" fill="currentColor"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg> (012) 9 8765-4321</a></li>
+                    <li><a href="mailto:iga@e-mail.com"><svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"/></svg> iga@e-mail.com</a></li>
+                    <li><a href="tel:+5501298765432"><svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 -960 960 960" width="1em" fill="currentColor"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v124q18 7 29 22t11 34v80q0 19-11 34t-29 22v404q0 33-23.5 56.5T680-40H280Zm0-80h400v-720H280v720Zm0 0v-720 720Zm120-40h160q17 0 28.5-11.5T600-200q0-17-11.5-28.5T560-240H400q-17 0-28.5 11.5T360-200q0 17 11.5 28.5T400-160Z"/></svg> (012) 9 8765-4321</a></li>
                 </ul>
             </div>
+            <!-- Croqui da Residência CP (desktop largo): fica entre a navegação e o Contato (CSS) -->
+            <svg class="footer-croqui" viewBox="0 0 400 110" aria-hidden="true" focusable="false">
+                <path class="croqui-traco" d="M4 92 L396 92 M40 90 L42 50 L200 48 L202 90 M30 50 L212 47 M200 60 L330 58 L331 91 M194 60 L340 57 M60 90 L61 64 L80 64 L80 90 M100 62 L170 62 L170 82 L100 82 Z M135 62 L135 82 M220 70 L310 70 L310 90 M240 70 L240 90 M265 70 L265 90 M290 70 L290 90 M340 66 L385 66 M350 66 L350 92 M375 66 L375 92 M345 70 L380 70 M345 74 L380 74"/>
+                <path class="croqui-traco croqui-arvore" d="M20 92 C19 78 23 70 20 58 M20 58 C6 60 4 44 13 38 C10 26 26 20 31 30 C42 28 42 46 33 50 C34 58 26 62 20 58 M20 70 L13 62 M21 66 L28 60"/>
+                <path class="croqui-cota" d="M40 102 L202 102 M40 99 L40 105 M202 99 L202 105 M202 102 L331 102 M331 99 L331 105"/>
+                <text class="croqui-medida" x="112" y="100">14,0</text>
+                <text class="croqui-medida" x="258" y="100">11,0</text>
+            </svg>
         </div>
 
         <!-- Celular: o rodapé mostra só os ícones (header.js copia os links de #social-links para cá) -->
@@ -528,7 +522,7 @@
         <!-- pop-gallery: o retângulo do projeto. Fotos em carrossel à esquerda (bolinhas embaixo,
              setas discretas sobre a foto) e, à direita, a história e a ficha técnica (gallery.js preenche). -->
         <div class="pop-gallery">
-            <div class="pop-photos" aria-roledescription="carrossel" aria-label="Fotos do projeto">
+            <div class="pop-photos" role="group" aria-roledescription="carrossel" aria-label="Fotos do projeto">
                 <div class="pop-track"></div>
                 <button class="pop-arrow pop-prev" type="button" aria-label="Foto anterior">
                     <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>
@@ -550,13 +544,13 @@
         </div>
     </dialog>
 
-    <script src="Public/scripts/mouse.js?v=20261206e"></script>
-    <script src="Public/scripts/header.js?v=20261206e"></script>
-    <script src="Public/scripts/hero.js?v=20261206e"></script>
-    <script src="Public/scripts/forms_validation.js?v=20261206e"></script>
-    <script src="Public/scripts/team.js?v=20261206e"></script>
-    <script src="Public/scripts/gallery.js?v=20261206e"></script>
-    <script src="Public/scripts/process.js?v=20261206e"></script>
-    <script src="Public/scripts/reveal.js?v=20261206e"></script>
+    <script src="Public/scripts/mouse.js?v=20261206z"></script>
+    <script src="Public/scripts/header.js?v=20261206z"></script>
+    <script src="Public/scripts/hero.js?v=20261206z"></script>
+    <script src="Public/scripts/forms_validation.js?v=20261206z"></script>
+    <script src="Public/scripts/team.js?v=20261206z"></script>
+    <script src="Public/scripts/gallery.js?v=20261206z"></script>
+    <script src="Public/scripts/process.js?v=20261206z"></script>
+    <script src="Public/scripts/reveal.js?v=20261206z"></script>
 </body>
 </html>

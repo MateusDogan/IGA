@@ -129,6 +129,7 @@
   font-family: 'Jost', sans-serif;
   font-size: 0.85rem;
   font-weight: 500;
+  line-height: 1.4;                    /* igual à legenda da frente: as duas colunas começam juntas */
   color: var(--white);
 }
 .field-optional { font-weight: 300; opacity: 0.75; }
@@ -167,6 +168,7 @@
 
 .message-box {
   grid-area: message-section;
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -190,12 +192,12 @@
 .frentes legend {
   float: left;                         /* sem o float, a legenda não entra no flex */
   width: 100%;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0;                    /* o espaço até o seletor vem do gap do .frentes, igual ao rótulo dos campos */
   padding: 0;
   font: 500 0.85rem/1.4 'Jost', sans-serif;
   color: var(--white);
 }
-.frentes .segmented { border-radius: 4px; overflow: hidden; color: var(--white); }
+.frentes .segmented { min-height: calc(3rem + 2px); border-radius: 4px; overflow: hidden; color: var(--white); } /* mesma altura de um campo (padding 0,8rem x2 + linha 1,4rem + borda) */
 .frentes .segmented span { padding-inline: 0.25rem; font-size: 0.8rem; white-space: nowrap; }
 .frentes[aria-invalid="true"] .segmented { border-color: var(--argila); box-shadow: inset 0 0 0 1px var(--argila); }
 .frentes[aria-invalid="true"] .field-error { display: block; }
@@ -208,6 +210,10 @@
   opacity: 0.75;
 }
 .field [aria-invalid="true"] ~ .field-count { display: none; }
+/* O contador fica dentro da caixa da mensagem (canto de baixo), para a caixa terminar
+   na mesma linha do campo Cidade; a caixa ganha espaço embaixo para o texto não passar por cima */
+.message-box .field-count { position: absolute; right: 0.9rem; bottom: 0.6rem; pointer-events: none; }
+.message-box textarea { padding-bottom: 2rem; }
 
 /* ---------- Envio ---------- */
 #submit {
@@ -330,7 +336,7 @@
   #Connect { margin-bottom: 1rem; }
   #form-header { padding-top: 1.5rem; }
   #form-header .form-lede { max-width: none; }
-  #form { gap: 0.75rem 1.25rem; padding: 1rem 2em 1.25rem; }
+  #form { gap: 0.75rem 1.25rem; padding: 1rem 2rem 1.25rem; /* rem: a borda dos campos fica na mesma linha do título */ }
   #input-container { gap: 0.7rem; }
 }
 /* Notebook pequeno: lado a lado ficava apertado; formulário em cima e rodapé embaixo */

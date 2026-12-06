@@ -87,7 +87,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    window.addEventListener('scroll', update, { passive: true });
+    // no máximo uma leitura de layout por quadro, mesmo com muitos eventos de rolagem
+    let queued = false;
+    window.addEventListener('scroll', () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; update(); });
+    }, { passive: true });
     update();
 
     // Teclado: se algo da navbar receber foco, ela reaparece

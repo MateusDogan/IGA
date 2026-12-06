@@ -102,6 +102,13 @@ for (const dir of ['Public/css']) {
   }
 }
 
+// O CSS publicado tem de estar em dia com os arquivos de origem (fim de linha não conta)
+const { gerar, saida } = require('./gerar-css');
+const lf = (t) => t.split(String.fromCharCode(13)).join('');
+if (!fs.existsSync(saida) || lf(fs.readFileSync(saida, 'utf8')) !== lf(gerar())) {
+  erro('Public/css/site.min.css', 'desatualizado: rode node scripts/gerar-css.js');
+}
+
 if (erros.length) {
   console.error(`${erros.length} problema(s):\n- ${erros.join('\n- ')}`);
   process.exit(1);

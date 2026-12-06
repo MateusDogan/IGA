@@ -57,6 +57,8 @@
 /* Abas: mesmo seletor reto do formulário (.segmented, em actions.css) */
 .process-tabs { --seg-line: var(--proc-line); --seg-on-bg: var(--proc-fg); --seg-on-fg: var(--proc-bg); display: none; min-width: min(100%, 26rem); }
 .js .process-tabs { display: grid; }
+.process-tabs button { min-height: 3.5rem; font-size: 1.1rem; }
+@media (min-width: 1000px) { .process-tabs { min-width: 36rem; } }
 
 /* Etapas */
 .process-steps {
@@ -70,9 +72,9 @@
   list-style: none;
   counter-reset: etapa;
 }
-.process-steps + .process-steps { margin-top: 3rem; }      /* sem JS, as três listas empilhadas */
-.js .process-steps { display: none; margin-top: 0; }
-.js .process-steps.is-active { display: grid; animation: process-in 0.4s ease both; }
+.process-panel + .process-panel { margin-top: 3rem; }      /* sem JS, as três listas empilhadas */
+.js .process-panel { display: none; margin-top: 0; }
+.js .process-panel.is-active { display: block; animation: process-in 0.4s ease both; }
 @keyframes process-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* o traço */
@@ -143,4 +145,4 @@
   .process-intro p { display: none; }
   .process-tabs { min-width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .js .process-steps.is-active { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .js .process-panel.is-active { animation: none; } }

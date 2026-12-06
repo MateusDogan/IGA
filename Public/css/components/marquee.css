@@ -51,8 +51,7 @@
   100% { transform: translateX(0%); }
 }
 
-/* A faixa para sob o mouse e para de vez com "reduzir movimento" (WCAG 2.2.2) */
-.marquee-container:hover .marquee-content-wrapper { animation-play-state: paused; }
+/* A faixa roda o tempo todo; só para de vez com "reduzir movimento" */
 @media (prefers-reduced-motion: reduce) {
   .marquee-content-wrapper,
   .marquee-content-wrapper.right { animation: none; transform: none; }

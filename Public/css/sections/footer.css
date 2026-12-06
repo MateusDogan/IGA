@@ -72,7 +72,7 @@
 #footer .footer-col ul li a:focus-visible { color: var(--white); opacity: 1; outline: 2px solid var(--argila); outline-offset: 4px; }
 #footer .footer-col ul li a svg { width: 1em; height: 1em; }
 /* E-mail e telefone não quebram linha */
-#footer .footer-col:last-child ul li a { overflow-wrap: normal; white-space: nowrap; }
+#footer .footer-col:nth-child(3) ul li a { overflow-wrap: normal; white-space: nowrap; }
 
 /* Sublinhado que cresce no hover (links do rodapé) */
 .hover-underline-animation { display: inline-block; position: relative; }
@@ -134,12 +134,11 @@
 /* Desktop largo: o formulário é o protagonista (2/3 do painel) e o rodapé vira uma
    coluna de índice mais compacta, separada por um fio fino, como a legenda de uma prancha */
 @media (min-width: 1200px) {
-  #form-container { flex: 2 1 0; }
+  #form-container { flex: 2.3 1 0; } /* formulário ~65% do painel, rodapé ~35% */
   #footer {
     flex: 1 1 0;
     margin: 1.5rem 0 1.25rem;
     padding: 0.25rem 2.5rem 0 2.5rem;
-    border-left: 1px solid rgba(242, 232, 220, 0.22);
   }
   /* a grade ocupa a altura toda: Contato desce e se alinha com o botão de envio */
   #footer-row { flex: 1; grid-template-rows: auto 1fr; column-gap: 2rem; row-gap: 1.75rem; margin-top: 0; }
@@ -147,6 +146,41 @@
   #input-container { gap: 1.15rem; }
   .footer-col h3 { margin-bottom: 0.6rem; padding-bottom: 0.45rem; font-size: 1.05rem; }
   #footer .footer-col ul li a { font-size: clamp(1.05rem, 1.3vw, 1.3rem); padding: 0.2em 0; }
+  /* Opção B: Planta e Serviços no topo; Contato embaixo, alinhado ao botão de envio,
+     com e-mail e telefone em botões largos (o mesmo desenho do celular) */
+  /* títulos na mesma serifa do título do formulário: o painel lê como uma prancha só */
+  .footer-col h3 {
+    display: block;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    font-family: 'Libre Caslon Display', serif;
+    font-size: clamp(1.5rem, 1.9vw, 1.9rem);
+    font-weight: 400;
+    line-height: 1.1;
+    border-bottom-color: rgba(242, 232, 220, 0.3);
+  }
+  #footer .footer-col ul li a { font-size: clamp(1.15rem, 1.45vw, 1.4rem); font-weight: 400; padding: 0.25em 0; }
+  /* Contato logo abaixo dos links (não mais preso ao fim do painel) */
+  #footer-row { flex: 0 0 auto; grid-template-rows: auto auto; row-gap: 2.5rem; }
+  #footer-row .footer-col:nth-child(1) { grid-row: 1; }
+  #footer-row .footer-col:nth-child(3) { grid-column: 1 / -1; grid-row: 2; align-self: start; }
+  /* topo de "Planta" na mesma linha do título do formulário */
+  #footer { padding-top: 0; }
+  #footer .footer-col:nth-child(3) ul { display: grid; gap: 0.6rem; }
+  #footer .footer-col:nth-child(3) ul li { margin: 0; }
+  #footer .footer-col:nth-child(3) ul li a {
+    display: flex;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(242, 232, 220, 0.45);
+    border-radius: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 400;
+  }
+  #footer .footer-col:nth-child(3) ul li a:hover { background: rgba(242, 232, 220, 0.08); }
+  #footer .footer-col:nth-child(3) ul li a::after { display: none; }
+  #footer .footer-col:nth-child(3) ul li a::before { inset: 0; }
 }
 /* Notebook pequeno: duas colunas, contato ocupa a linha de baixo */
 @media (min-width: 1000px) and (max-width: 1199px) {
@@ -157,10 +191,36 @@
    são copiados, então as colunas de links continuam, em duas colunas. */
 @media (max-width: 999px) {
   #footer { flex: none; width: 100%; padding: 2rem 1.5rem; }
-  #footer-row { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
-  #footer-row .footer-col:last-child { grid-column: 1 / -1; }
-  .js #footer-row { display: none; }
-  .js #footer { padding: 1.75rem 1rem 0.5rem; align-items: center; }
+  /* Opção A: Contato primeiro, com e-mail e telefone em botões largos; embaixo,
+     Navegação e Serviços lado a lado em duas colunas compactas. */
+  #footer { padding: 1.75rem 1.25rem 0.5rem; }
+  #footer-row { grid-template-columns: 1fr 1fr; gap: 1.75rem 1.25rem; margin-top: 0; }
+  #footer-row .footer-col:nth-child(3) { grid-column: 1 / -1; order: -1; }
+  .footer-col h3 {
+    display: block;
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.4rem;
+    border-bottom-color: rgba(242, 232, 220, 0.3);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  #footer .footer-col ul li a { font-size: 1.05rem; }
+  #footer .footer-col:nth-child(3) ul { display: grid; gap: 0.6rem; }
+  #footer .footer-col:nth-child(3) ul li { margin: 0; }
+  #footer .footer-col:nth-child(3) ul li a {
+    display: flex;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid rgba(242, 232, 220, 0.45);
+    border-radius: 0.5rem;
+    font-weight: 400;
+  }
+  #footer .footer-col:nth-child(3) ul li a::after { display: none; }
+  #footer .footer-col:nth-child(3) ul li a::before { inset: 0; }
+  #footer-social { margin-top: 1.25rem; }
+  .js #footer { align-items: stretch; }
   .js .footer-svg { display: none; }
   #copyright {
     justify-content: center;
@@ -169,4 +229,69 @@
     font-size: 0.8rem;
     opacity: 0.85;
   }
+}
+
+/* Títulos das colunas: linha de cota (traço em argila com marcas nas pontas, como numa planta) */
+#footer .footer-col h3 { position: relative; border-bottom: 0; padding-bottom: 0.75rem; }
+#footer .footer-col h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 9px;
+  border-left: 1px solid var(--argila);
+  border-right: 1px solid var(--argila);
+  background: linear-gradient(var(--argila), var(--argila)) center / 100% 1px no-repeat;
+}
+
+/* Caixas de e-mail/telefone: hachura em argila na metade direita, sumindo para a esquerda */
+#footer .footer-col:nth-child(3) ul li a { position: relative; overflow: hidden; }
+#footer .footer-col:nth-child(3) ul li a::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  background: repeating-linear-gradient(135deg, rgba(217, 165, 138, 0.35) 0 1px, transparent 1px 7px);
+  -webkit-mask: linear-gradient(90deg, transparent 35%, #000);
+  mask: linear-gradient(90deg, transparent 35%, #000);
+  transform: none;
+  pointer-events: none;
+}
+
+/* Hover das caixas de contato: a hachura toma a caixa toda (parada) */
+#footer .footer-col:nth-child(3) ul li a::after { transition: opacity 0.3s ease; }
+#footer .footer-col:nth-child(3) ul li a:hover,
+#footer .footer-col:nth-child(3) ul li a:focus-visible { border-color: var(--argila); background: none; }
+#footer .footer-col:nth-child(3) ul li a:hover::after,
+#footer .footer-col:nth-child(3) ul li a:focus-visible::after {
+  -webkit-mask: none;
+  mask: none;
+  background-image: repeating-linear-gradient(135deg, rgba(217, 165, 138, 0.5) 0 1px, transparent 1px 7px);
+}
+
+/* Croqui à mão: só no desktop largo, entre a navegação e o Contato, sem
+   aumentar o painel (cabe na sobra que havia abaixo do Contato) */
+.footer-croqui { display: none; }
+@media (min-width: 1200px) {
+  #footer-row { row-gap: 1.25rem; grid-template-rows: auto auto auto; }
+  .footer-croqui {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    height: 7rem;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #footer-row .footer-col:nth-child(3) { grid-row: 3; }
+  .croqui-traco { stroke: var(--white); stroke-width: 1.2; opacity: 0.6; vector-effect: non-scaling-stroke; }
+  .croqui-cota { stroke: var(--argila); stroke-width: 1; vector-effect: non-scaling-stroke; }
+}
+@media (min-width: 1200px) {
+  .croqui-arvore { opacity: 0.45; }
+  .croqui-medida { fill: var(--argila); stroke: none; font-family: 'Libre Caslon Display', serif; font-size: 8px; }
 }

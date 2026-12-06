@@ -13,6 +13,9 @@ const agora = new Date();
 const dia = agora.toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }); // AAAA-MM-DD
 const hoje = dia.replaceAll('-', '');
 
+const { gerar, saida } = require('./gerar-css');
+fs.writeFileSync(saida, gerar());
+
 const index = fs.readFileSync(indexPath, 'utf8');
 const atuais = [...new Set([...index.matchAll(/\?v=(\d{8}[a-z]?)/g)].map((m) => m[1]))];
 if (!atuais.length) throw new Error('Nenhum ?v= encontrado em index.html');

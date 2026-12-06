@@ -74,7 +74,9 @@ html.past-hero .header-progress { opacity: 1; }
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
   transition: color 0.2s ease;
 }
-#main-header .nav-link:hover { color: var(--new-terracota); }
+/* Sobre a foto do hero o terracota some no céu: o texto continua branco (o traço já marca o hover).
+   Depois do hero, na barra clara, o hover volta a ser terracota (regra .past-hero acima). */
+#main-header .nav-link:hover { color: var(--white); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6); }
 /* Área de clique maior, invisível */
 #main-header .nav-link { position: relative; }
 #main-header .nav-link::before { content: ''; position: absolute; inset: -12px -10px; }
@@ -84,10 +86,13 @@ html.past-hero .header-progress { opacity: 1; }
 .has-custom-cursor #main-header .nav-link[aria-current]:hover { text-decoration-color: transparent; }
 #main-header .nav-link[aria-current] {
   text-decoration: underline;
-  text-decoration-color: var(--new-terracota);
+  text-decoration-color: var(--white);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.6em;
 }
+html.past-hero #main-header .nav-link[aria-current] { text-decoration-color: var(--new-terracota); }
+/* mesma especificidade da regra acima: precisa vir depois para esconder o traço sob o cursor */
+html.has-custom-cursor.past-hero #main-header .nav-link[aria-current]:hover { text-decoration-color: transparent; }
 
 /* Contato à direita: carimbo de prancha. Caixa de cantos retos com contorno,
    dividida em duas células; no hover ela se preenche de terracota. */

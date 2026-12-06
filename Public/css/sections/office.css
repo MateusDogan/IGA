@@ -158,18 +158,14 @@
   #photos-container { grid-template-columns: 1fr; max-width: 420px; }
 }
 
-/* Desktop: a seção inteira cabe numa tela. História à esquerda, equipe à direita,
+/* Desktop: a seção inteira cabe numa tela (sem esticar, para não sobrar espaço depois das etapas). História à esquerda, equipe à direita,
    fotos dimensionadas pela altura da janela para nunca passarem da dobra. */
 @media (min-width: 1000px) {
   #Office {
     display: grid;
     grid-template-columns: minmax(15rem, 0.3fr) minmax(0, 1.7fr);
     align-items: center;
-    /* sobra da altura mínima vai para cima: embaixo fica só o respiro, igual ao da faixa de marcas */
-    align-content: end;
     gap: clamp(2.5rem, 5vw, 5rem);
-    min-height: 100vh;
-    min-height: 100svh;
   }
   .office-intro {
     display: flex;

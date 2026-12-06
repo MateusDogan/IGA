@@ -27,8 +27,9 @@
 
     const INTERACTIVE = 'a, button, .clickable-object, .segmented label';
     const TEXT = 'input:not([type="checkbox"]):not([type="radio"]), textarea';
-    const MENU_LINK = '#main-header .nav-link, #footer .footer-col a';
+    const MENU_LINK = '#main-header .nav-link, #footer .footer-col a.hover-underline-animation'; // e-mail/telefone (caixas) ficam de fora
     const FOOTER_LINK = '#footer .footer-col a';
+    const FADE = '#footer .footer-col:nth-child(3) a'; // caixas de e-mail/telefone: o anel some (a caixa já dá o destaque)
     const EXPLORE = '#Explore';
     const PHOTO = '.portfolio-open';
     // partes verdes do contato: o painel (formulário + rodapé) e a coluna embaixo dos ícones
@@ -46,12 +47,26 @@
     }
 
     let pointerX = 0, pointerY = 0, hasPointer = false;
+    let lastTarget = null;
+    let anchored = false; // preso a um elemento (sublinhado do menu ou botão "Explore")
+
+    function animate() {
+        if (!running) { running = true; requestAnimationFrame(frame); }
+    }
 
     // Lê o elemento sob o mouse e ajusta a forma do anel. Roda ao mover o mouse e
     // também ao rolar a página: a página passa por baixo do mouse parado, e sem isso
     // o anel continuava "em hover" num botão que já tinha saído de baixo dele.
-    function update(target, clientX, clientY) {
+    function update(target, clientX, clientY, force) {
         if (!target || !target.closest) return;
+        // mesmo elemento e anel solto: só a posição muda, sem refazer as consultas
+        if (!force && target === lastTarget && !anchored) {
+            targetX = clientX;
+            targetY = clientY;
+            animate();
+            return;
+        }
+        lastTarget = target;
         // galeria e pop-up do formulário ficam na camada superior: o anel vai junto
         const layer = target.closest('dialog[open]') || document.body;
         if (cursor.parentNode !== layer) layer.appendChild(cursor);
@@ -83,6 +98,7 @@
             cursor.style.width = '';
             cursor.style.height = '';
         }
+        anchored = !!(menuLink || explore);
         cursor.classList.toggle('is-underline', !!menuLink);
         cursor.classList.toggle('is-footer', footerLink);
         cursor.classList.toggle('is-explore', !!explore);
@@ -92,9 +108,11 @@
         const onText = !!target.closest(TEXT);
         cursor.classList.toggle('is-text', onText);
         ease = onText ? 1 : baseEase; // a barra de digitação acompanha sem atraso, para selecionar texto com precisão
-        cursor.classList.toggle('is-enlarged', !menuLink && !explore && !photo && !onText && !!target.closest(INTERACTIVE));
+        const fade = !!target.closest(FADE);
+        cursor.classList.toggle('is-gone', fade);
+        cursor.classList.toggle('is-enlarged', !fade && !menuLink && !explore && !photo && !onText && !!target.closest(INTERACTIVE));
 
-        if (!running) { running = true; requestAnimationFrame(frame); }
+        animate();
     }
 
     document.addEventListener('mousemove', (e) => {
@@ -117,7 +135,7 @@
         scrollQueued = true;
         requestAnimationFrame(() => {
             scrollQueued = false;
-            update(document.elementFromPoint(pointerX, pointerY), pointerX, pointerY);
+            update(document.elementFromPoint(pointerX, pointerY), pointerX, pointerY, true);
         });
     }, { passive: true, capture: true });
 
