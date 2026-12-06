@@ -47,9 +47,8 @@ Incluídas em 05/12/2026. Vêm da leitura do repositório, sem auditoria de dese
 
 - [ ] **Validador de HTML no GitHub Actions** (opcional): o `html-validate` já passa sem erros na auditoria local (06/12/2026); falta decidir se entra no Actions.
 - [ ] **Faixa de marcas sem pausa**: a pausa ao passar o mouse foi retirada a pedido (06/12/2026). Só quem usa "reduzir movimento" consegue parar a faixa (a WCAG 2.2.2 pede um controle de pausa).
-- [ ] **Medir o site publicado**: rodar a auditoria no endereço do GitHub Pages.
 - [ ] **Versões menores das fotos de Projetos** (opcional): economia estimada pelo Lighthouse de 70 KB no celular e 300 KB no desktop; precisa de uma ferramenta de redimensionamento.
-- [ ] **Texto de exemplo dos campos** (opcional): auditoria de 06/12/2026 feita e corrigida (área principal, link de pular, faixa, contraste do Processo, verde oliva escurecido para #627139 e títulos do rodapé). Sobrou o texto de exemplo dentro dos campos do formulário, em 2,96:1. Para chegar a 4,5:1 ele ficaria igual ao texto digitado, então foi mantido: o rótulo acima de cada campo já diz o que preencher. O carrossel do hero continua sem pausa, por decisão do projeto. Lighthouse em 06/12/2026, local, página inicial: acessibilidade, boas práticas e SEO em 100; desempenho 100 no desktop e, com compressão, 100 no celular.
+- [ ] **Texto de exemplo dos campos** (opcional): auditoria de 06/12/2026 feita e corrigida (área principal, link de pular, faixa, contraste do Processo, verde oliva escurecido para #627139 e títulos do rodapé). Sobrou o texto de exemplo dentro dos campos do formulário, em 2,96:1. Para chegar a 4,5:1 ele ficaria igual ao texto digitado, então foi mantido: o rótulo acima de cada campo já diz o que preencher. O carrossel do hero continua sem pausa, por decisão do projeto. Lighthouse em 06/12/2026 no site publicado, página inicial: 100 em todas as categorias, no celular e no desktop.
 
 **Conteúdo**
 
