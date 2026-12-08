@@ -428,7 +428,7 @@ function enviarConfirmacao(props, d, protocolo, corrige) {
       htmlBody: htmlConfirmacao(titulo, protocolo, link, resumo, mensagem)
     };
     var escritorio = props.getProperty('EMAIL_ESCRITORIO');
-    if (escritorio) envio.replyTo = escritorio.split(',')[0].trim(); // respostas vão para o primeiro endereço
+    if (escritorio) envio.replyTo = escritorio.split(',').map(function (e) { return e.trim(); }).filter(String).join(','); // respostas vão para todos os endereços
     MailApp.sendEmail(envio);
     return true;
   } catch (err) {

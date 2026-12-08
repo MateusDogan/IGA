@@ -33,6 +33,13 @@ test('a confirmação mostra a mensagem, sem links, nome ou cidade', () => {
   for (const t of ['IGA-0007', 'Interiores', 'Visite [link removido]', '&amp;acao=cancelar']) assert.ok(tudo.includes(t), t);
 });
 
+test('as respostas da confirmação vão para todos os e-mails do escritório', () => {
+  const { gs, enviados } = carregar();
+  const comEscritorio = { getProperty: (k) => (k === 'EMAIL_ESCRITORIO' ? 'a@b.test, c@d.test' : null) };
+  gs.enviarConfirmacao(comEscritorio, dados, 'IGA-0007', '');
+  assert.strictEqual(enviados[0].replyTo, 'a@b.test,c@d.test');
+});
+
 const planilhaFalsa = (gs, contato) => {
   const marcas = [];
   gs.linhaDoProtocolo = () => 2;

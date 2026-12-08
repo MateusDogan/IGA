@@ -8,7 +8,7 @@ O site envia o formulário para um Apps Script do Google. O script confere os da
 2. Compartilhe a planilha só com as pessoas do escritório. Nunca use "qualquer pessoa com o link".
 3. Menu **Extensões → Apps Script**, apague o conteúdo e cole `docs/apps-script.gs`.
 4. Em **Configurações do projeto (engrenagem) → Propriedades do script**, adicione (as outras, `ULTIMO_PROTOCOLO` e `SEGREDO`, o script cria sozinho; não apague):
-   - `EMAIL_ESCRITORIO`: quem recebe o aviso de cada contato, o alerta de envios recusados e o resumo semanal. Pode ser mais de um endereço, separados por vírgula; as respostas de quem recebeu a confirmação vão para o primeiro.
+   - `EMAIL_ESCRITORIO`: quem recebe o aviso de cada contato, o alerta de envios recusados e o resumo semanal. Pode ser mais de um endereço, separados por vírgula; as respostas de quem recebeu a confirmação vão para todos eles.
    - `FORMULARIO_ABERTO`: `true`. Troque para `false` para fechar o formulário na hora, sem mexer no site.
    - `CONFIRMACAO` (opcional): `false` para de mandar o e-mail de confirmação a quem escreveu.
 5. No editor, escolha a função **configurar** na barra de cima e clique em **Executar**. Ela escreve os títulos que faltarem na linha 1, cria a lista de status e o resumo de segunda-feira às 8h.
