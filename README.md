@@ -4,15 +4,9 @@ Site institucional da **IGA Arquitetura**: uma página única com o escritório,
 
 HTML, CSS e JavaScript puro, publicado no GitHub Pages em `https://mateusdogan.github.io/IGA/`. Pendências em [PENDENCIAS.md](PENDENCIAS.md).
 
-## Rodar localmente
-
-```
-python -m http.server 8765
-```
-
-Abra `http://localhost:8765`. Os scripts de manutenção precisam do Node 22+.
-
 ## Comandos
+
+Precisam do Node 22 ou mais novo.
 
 | Comando | Quando usar |
 | --- | --- |
