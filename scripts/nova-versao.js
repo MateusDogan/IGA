@@ -1,5 +1,5 @@
-// Prepara uma publicação: troca o ?v= de todos os CSS e JS do index.html pela data de hoje
-// e atualiza o lastmod do sitemap.xml. Se já houve publicação hoje, acrescenta uma letra
+// Prepara uma publicação: gera o CSS e as meta tags (canonical, OpenGraph, sitemap, robots),
+// troca o ?v= de todos os CSS e JS do index.html pela data de hoje e atualiza o lastmod do sitemap.xml. Se já houve publicação hoje, acrescenta uma letra
 // (20261205 → 20261205b → 20261205c...), para o navegador de quem já visitou baixar de novo.
 // Rodar na pasta do projeto: node scripts/nova-versao.js
 const fs = require('node:fs');
@@ -15,6 +15,10 @@ const hoje = dia.replaceAll('-', '');
 
 const { gerar, saida } = require('./gerar-css');
 fs.writeFileSync(saida, gerar());
+
+for (const [nome, conteudo] of Object.entries(require('./gerar-meta').gerar())) {
+  fs.writeFileSync(path.join(raiz, nome), conteudo);
+}
 
 const index = fs.readFileSync(indexPath, 'utf8');
 const atuais = [...new Set([...index.matchAll(/\?v=(\d{8}[a-z]*)/g)].map((m) => m[1]))];

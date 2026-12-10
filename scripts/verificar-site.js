@@ -3,7 +3,8 @@
 //   - links internos (#id e pagina.html#id) apontam para um id que existe;
 //   - não há id repetido na mesma página;
 //   - toda <img> tem alt (alt="" vale para imagem decorativa);
-//   - tags que abrem e fecham estão equilibradas (div, section, a, ul, ...).
+//   - tags que abrem e fecham estão equilibradas (div, section, a, ul, ...);
+//   - o CSS gerado e as meta tags (canonical, OpenGraph, sitemap, robots) estão em dia.
 // Links externos (https://...) não são conferidos: dependem da rede e falham à toa.
 // Rodar na pasta do projeto: node scripts/verificar-site.js
 const fs = require('node:fs');
@@ -17,12 +18,13 @@ const erro = (arquivo, msg) => erros.push(`${arquivo}: ${msg}`);
 const semComentarios = (html) => html.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '));
 const externo = (u) => /^(https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(u);
 
-// No GitHub Pages o site fica em /IGA/; a 404.html usa caminhos absolutos /IGA/...
+// No GitHub Pages o site fica em /IGA/ (ver scripts/site.js); a 404.html usa caminhos absolutos /IGA/...
+const base = require('./gerar-meta').caminhoBase();
 function caminhoLocal(deArquivo, url) {
   let u = url.split('#')[0].split('?')[0];
   if (!u) return null;
   u = decodeURI(u);
-  if (u.startsWith('/IGA/')) return path.join(raiz, u.slice('/IGA/'.length));
+  if (u.startsWith(base)) return path.join(raiz, u.slice(base.length));
   if (u.startsWith('/')) return path.join(raiz, u.slice(1));
   return path.join(path.dirname(deArquivo), u);
 }
@@ -109,8 +111,15 @@ if (!fs.existsSync(saida) || lf(fs.readFileSync(saida, 'utf8')) !== lf(gerar()))
   erro('Public/css/site.min.css', 'desatualizado: rode node scripts/gerar-css.js');
 }
 
+// Canonical, OpenGraph, sitemap e robots têm de estar em dia com scripts/site.js
+try {
+  for (const nome of require('./gerar-meta').desatualizados()) erro(nome, 'meta tags desatualizadas: rode node scripts/gerar-meta.js');
+} catch (e) {
+  erro('scripts/site.js', e.message);
+}
+
 if (erros.length) {
   console.error(`${erros.length} problema(s):\n- ${erros.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`OK: ${PAGINAS.length} páginas e o CSS conferidos.`);
+console.log(`OK: ${PAGINAS.length} páginas, o CSS e as meta tags conferidos.`);
