@@ -16,7 +16,7 @@ Precisam do Node 22 ou mais novo.
 | `node scripts/verificar-site.js` | Confere links, âncoras, `alt`, tags e arquivos gerados. |
 | `node --test "tests/*.test.js"` | Confere as regras do formulário. |
 
-O GitHub roda a verificação e os testes a cada envio. A auditoria (Lighthouse, HTML, links) fica em `scripts/qa/` e pode ser acionada em Actions > Relatório do site.
+O GitHub roda a verificação e os testes a cada envio. A auditoria completa usa o [lupa-web](https://github.com/MateusDogan/Lupa-Web) e pode ser acionada em Actions > Relatório do site, que envia o resumo por e-mail.
 
 ## Estrutura
 

@@ -1,5 +1,5 @@
-# Só roda quando você manda (Actions > Relatório do site > Run workflow): confere se o site está no ar,
-# roda Lighthouse, validação de HTML e links no site publicado e envia o relatório por e-mail.
+# Só roda quando você manda (Actions > Relatório do site > Run workflow): baixa o lupa-web,
+# faz a auditoria completa do site publicado e envia o resumo por e-mail.
 name: Relatório do site
 
 on:
@@ -11,23 +11,51 @@ permissions:
 jobs:
   relatorio:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
-        working-directory: scripts/qa
-      - run: node scripts/qa/relatorio.js
-      - name: Resumo na página da execução
+      - name: Instalar o lupa-web
         run: |
-          { echo '```'; cat scripts/qa/relatorio.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git clone --depth 1 https://github.com/MateusDogan/Lupa-Web.git lupa-web
+          cd lupa-web && npm install
+      - name: Auditoria completa
+        working-directory: lupa-web
+        run: node qa.js https://mateusdogan.github.io/IGA/ --site --lighthouse
+      - name: Resumo na página da execução
+        if: always()
+        run: |
+          resumo=$(find lupa-web/relatorios -name resumo.md | head -1)
+          echo "RESUMO=$resumo" >> "$GITHUB_ENV"
+          [ -n "$resumo" ] && cat "$resumo" >> "$GITHUB_STEP_SUMMARY" || echo "Sem resumo." >> "$GITHUB_STEP_SUMMARY"
+      - name: Guardar os relatórios
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios
+          path: lupa-web/relatorios
       - name: Enviar por e-mail
+        if: always()
         env:
           MAIL_USER: ${{ secrets.MAIL_USER }}
           MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: python3 scripts/qa/enviar.py
+        shell: python
+        run: |
+          import os, smtplib
+          from email.message import EmailMessage
+          usuario, senha, destino = (os.environ.get(k) for k in ('MAIL_USER', 'MAIL_PASSWORD', 'MAIL_TO'))
+          resumo = os.environ.get('RESUMO')
+          if not (usuario and senha and destino):
+              print('::warning::E-mail não enviado: faltam os secrets MAIL_USER, MAIL_PASSWORD e MAIL_TO.')
+              raise SystemExit(0)
+          msg = EmailMessage()
+          msg['Subject'] = 'Relatório do site IGA'
+          msg['From'] = usuario
+          msg['To'] = destino
+          msg.set_content(open(resumo, encoding='utf-8').read() if resumo else 'A auditoria não gerou resumo. Veja a execução no GitHub Actions.')
+          with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=60) as smtp:
+              smtp.login(usuario, senha)
+              smtp.send_message(msg)
+          print('Relatório enviado.')
