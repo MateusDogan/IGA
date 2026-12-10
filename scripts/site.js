@@ -18,6 +18,17 @@ module.exports = {
     alt: 'Fachada de casa projetada pela IGA com o texto Espaços e marcas, desenhados juntos',
   },
 
+  // Política de segurança (CSP) das páginas, em <meta>: o GitHub Pages não deixa configurar cabeçalhos.
+  // Por padrão só vale o próprio site; aqui entram os endereços de fora que o site usa.
+  // Os <script> embutidos são liberados por hash, calculado pelo gerar-meta.js: depois de mudar um, rode o script.
+  seguranca: {
+    // fetch(): o formulário vai para o Apps Script, que responde por script.googleusercontent.com
+    conexoes: ['https://script.google.com', 'https://script.googleusercontent.com'],
+    // Quando o Cloudflare Turnstile entrar, acrescente 'https://challenges.cloudflare.com' em scripts e frames
+    scripts: [],
+    frames: [],
+  },
+
   // Páginas indexáveis, na ordem do sitemap. "caminho" é o endereço relativo ("" é a página inicial).
   // Sem "titulo" ou "descricao", o OpenGraph usa o <title> e a <meta name="description"> da página.
   paginas: [
