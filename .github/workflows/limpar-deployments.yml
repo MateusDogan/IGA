@@ -1,0 +1,27 @@
+# Só roda quando você manda (Actions > Limpar deployments > Run workflow): apaga os
+# deployments antigos do GitHub Pages e mantém só o mais recente (o que está no ar).
+name: Limpar deployments
+
+on:
+  workflow_dispatch:
+
+permissions:
+  deployments: write
+
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apagar deployments antigos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          # A API devolve do mais novo para o mais antigo; o primeiro é mantido.
+          ids=$(gh api --paginate "repos/$REPO/deployments?environment=github-pages&per_page=100" --jq '.[].id' | tail -n +2)
+          total=$(echo "$ids" | grep -c . || true)
+          echo "Deployments antigos a apagar: $total"
+          for id in $ids; do
+            gh api -X POST "repos/$REPO/deployments/$id/statuses" -f state=inactive > /dev/null
+            gh api -X DELETE "repos/$REPO/deployments/$id" && echo "apagado $id"
+          done
